@@ -1,6 +1,9 @@
 package sleeper
 
-import "testing"
+import (
+	"net/http"
+	"testing"
+)
 
 func TestUnitEndpoint_Build(t *testing.T) {
 	tt := []struct {
@@ -32,6 +35,30 @@ func TestUnitEndpoint_Build(t *testing.T) {
 			endpointUserLeagues,
 			[]any{"42", SportNFL, "2024"},
 			"https://api.sleeper.app/v1/user/42/leagues/nfl/2024",
+		},
+		{
+			"query delimiter in arg is escaped",
+			endpointUser,
+			[]any{"abc?limit=1"},
+			"https://api.sleeper.app/v1/user/abc%3Flimit=1",
+		},
+		{
+			"fragment delimiter in arg is escaped",
+			endpointLeagueRosters,
+			[]any{"123/users#"},
+			"https://api.sleeper.app/v1/league/123%2Fusers%23/rosters",
+		},
+		{
+			"slashes and dot segments stay in one segment",
+			endpointUser,
+			[]any{"abc/../../players/nfl"},
+			"https://api.sleeper.app/v1/user/abc%2F..%2F..%2Fplayers%2Fnfl",
+		},
+		{
+			"bare dot-dot segment is percent-encoded",
+			endpointUser,
+			[]any{".."},
+			"https://api.sleeper.app/v1/user/%2E%2E",
 		},
 	}
 
@@ -119,5 +146,24 @@ func TestUnitEndpoint_AddQueryParams(t *testing.T) {
 				return
 			}
 		})
+	}
+}
+
+// TestUnitEndpoint_EscapedRequestLine checks the request a crafted ID actually
+// produces on the wire: one escaped segment, no extra query, nothing dropped.
+func TestUnitEndpoint_EscapedRequestLine(t *testing.T) {
+	var gotURI string
+	client := newUnitTestClient(t, Config{}, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		gotURI = r.RequestURI
+		_, _ = w.Write([]byte(`{"user_id":"1"}`))
+	}))
+
+	if _, err := client.GetUser(t.Context(), "abc/../players?limit=1#x"); err != nil {
+		t.Fatalf("GetUser: %v", err)
+	}
+
+	want := "/v1/user/abc%2F..%2Fplayers%3Flimit=1%23x"
+	if gotURI != want {
+		t.Errorf("expected request URI %q, got %q", want, gotURI)
 	}
 }
