@@ -3,6 +3,7 @@ package sleeper
 import (
 	"fmt"
 	"net/url"
+	"strings"
 )
 
 const (
@@ -50,7 +51,33 @@ const (
 )
 
 func (c *Client) buildEndpoint(template string, args ...any) string {
-	return c.baseURL + fmt.Sprintf(template, args...)
+	return buildURL(c.baseURL, template, args...)
+}
+
+// buildURL fills template with args, escaping each non-integer argument as a
+// single path segment, and appends the result to base. Escaping keeps a
+// caller-supplied ID from adding segments, a query or a fragment, or from
+// stepping to another endpoint with dot segments.
+func buildURL(base, template string, args ...any) string {
+	escaped := make([]any, len(args))
+	for i, arg := range args {
+		switch v := arg.(type) {
+		case int, int64:
+			escaped[i] = v
+		default:
+			escaped[i] = pathSegment(fmt.Sprint(v))
+		}
+	}
+	return base + fmt.Sprintf(template, escaped...)
+}
+
+// pathSegment escapes s for use as exactly one URL path segment. url.PathEscape
+// leaves "." and ".." unchanged, so dots are percent-encoded in those cases.
+func pathSegment(s string) string {
+	if s == "." || s == ".." {
+		return strings.ReplaceAll(s, ".", "%2E")
+	}
+	return url.PathEscape(s)
 }
 
 // addQueryParams adds query parameters to an endpoint URL

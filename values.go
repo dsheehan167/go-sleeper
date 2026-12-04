@@ -60,7 +60,7 @@ func (c *Client) GetPlayerValues(ctx context.Context, sport Sport, season string
 		return nil, fmt.Errorf("invalid request: %s", strings.Join(errs, "\n"))
 	}
 
-	endpoint := endpointHiddenBaseURL + fmt.Sprintf(endpointPlayerValues, sport, season, format)
+	endpoint := buildURL(endpointHiddenBaseURL, endpointPlayerValues, sport, season, format)
 	endpoint = addQueryParams(endpoint, map[string]string{
 		queryParamIDP:       strconv.FormatBool(options.IncludeIDP),
 		queryParamIsDynasty: strconv.FormatBool(options.IsDynasty),
