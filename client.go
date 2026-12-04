@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"math"
 	"net/http"
 	"strings"
 	"time"
@@ -56,8 +57,7 @@ func NewClient(ctx context.Context, config Config) (*Client, error) { //nolint:r
 		Timeout: config.Timeout,
 	}
 
-	limit := rate.Every(time.Second / time.Duration(config.RateLimitRPS))
-	rateLimiter := rate.NewLimiter(limit, config.RateLimitBurst)
+	rateLimiter := rate.NewLimiter(rate.Limit(config.RateLimitRPS), config.RateLimitBurst)
 
 	return &Client{
 		client:      client,
@@ -72,8 +72,8 @@ func (c *Config) validate() error {
 	if c.Timeout < 0 {
 		errs = append(errs, "Timeout must be greater than zero")
 	}
-	if c.RateLimitRPS < 0 {
-		errs = append(errs, "RateLimitRPS must be greater than or equal to zero")
+	if c.RateLimitRPS < 0 || math.IsNaN(c.RateLimitRPS) || math.IsInf(c.RateLimitRPS, 0) {
+		errs = append(errs, "RateLimitRPS must be a finite number greater than or equal to zero")
 	}
 
 	if c.RateLimitBurst < 0 {
