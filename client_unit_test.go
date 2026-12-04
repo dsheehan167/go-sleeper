@@ -1,6 +1,7 @@
 package sleeper
 
 import (
+	"math"
 	"strings"
 	"testing"
 	"time"
@@ -38,6 +39,24 @@ func TestUnitConfig_Validate(t *testing.T) {
 			Config{RateLimitRPS: -1},
 			[]string{"RateLimitRPS"},
 			false,
+		},
+		{
+			"NaN rate limit rps",
+			Config{RateLimitRPS: math.NaN()},
+			[]string{"RateLimitRPS"},
+			false,
+		},
+		{
+			"infinite rate limit rps",
+			Config{RateLimitRPS: math.Inf(1)},
+			[]string{"RateLimitRPS"},
+			false,
+		},
+		{
+			"fractional rate limit rps",
+			Config{RateLimitRPS: 0.5},
+			nil,
+			true,
 		},
 		{
 			"negative rate limit burst",
@@ -149,7 +168,7 @@ func TestUnitClient_New(t *testing.T) {
 			Config{},
 			endpointBaseURL + "/v1",
 			defaultTimeout * time.Second,
-			rate.Every(time.Second / 15), // NewClient truncates the interval to whole nanoseconds
+			rate.Limit(defaultRateLimitRPS),
 			defaultBurst,
 			true,
 		},
@@ -165,6 +184,26 @@ func TestUnitClient_New(t *testing.T) {
 			2 * time.Second,
 			rate.Every(250 * time.Millisecond),
 			8,
+			true,
+		},
+		{
+			// Used to panic: time.Duration(0.5) truncated to 0, then time.Second/0.
+			"fractional rps below one",
+			Config{RateLimitRPS: 0.5},
+			endpointBaseURL + "/v1",
+			defaultTimeout * time.Second,
+			rate.Limit(0.5),
+			defaultBurst,
+			true,
+		},
+		{
+			// Used to round the interval to zero, which made the limit Inf (no limiting).
+			"very high rps stays finite",
+			Config{RateLimitRPS: 2e9},
+			endpointBaseURL + "/v1",
+			defaultTimeout * time.Second,
+			rate.Limit(2e9),
+			defaultBurst,
 			true,
 		},
 		{
