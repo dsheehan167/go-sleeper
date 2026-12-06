@@ -59,7 +59,7 @@ func TestUnitSportState_Get(t *testing.T) {
 			``,
 			0,
 			"",
-			"getting sport state: API error: 503",
+			"API error: 503",
 			false,
 		},
 		{
@@ -70,7 +70,7 @@ func TestUnitSportState_Get(t *testing.T) {
 			`{"week":"twelve"}`,
 			0,
 			"",
-			"unmarshaling sport state",
+			"unmarshaling response",
 			false,
 		},
 		{
@@ -81,7 +81,7 @@ func TestUnitSportState_Get(t *testing.T) {
 			`{"previous_season":true}`,
 			0,
 			"",
-			"unmarshaling sport state",
+			"unmarshaling response",
 			false,
 		},
 		{

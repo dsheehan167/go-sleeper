@@ -2,7 +2,6 @@ package sleeper
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
 	"fmt"
 	"net/url"
@@ -227,14 +226,9 @@ func (c *Client) ListProjections(ctx context.Context, sport Sport, season string
 	}
 	endpoint := endpointHiddenBaseURL + fmt.Sprintf(endpointProjections, pathSegment(string(sport)), pathSegment(season)) + "?" + query.Encode()
 
-	var projections []PlayerProjection
-	by, err := c.getRequest(ctx, endpoint)
+	projections, err := getAndDecode[[]PlayerProjection](ctx, c, endpoint)
 	if err != nil {
-		return nil, fmt.Errorf("getting projections: %w", err)
-	}
-
-	if err := json.Unmarshal(by, &projections); err != nil {
-		return nil, fmt.Errorf("unmarshaling projections: %w", err)
+		return nil, err
 	}
 
 	// Unknown sports return an empty array. Unknown seasons still return

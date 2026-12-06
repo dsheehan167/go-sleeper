@@ -2,9 +2,7 @@ package sleeper
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
-	"fmt"
 	"strings"
 )
 
@@ -119,17 +117,7 @@ func (c *Client) GetDraft(ctx context.Context, draftID string) (*Draft, error) {
 
 	endpoint := c.buildEndpoint(endpointDraft, draftID)
 
-	var draft *Draft
-	by, err := c.getRequest(ctx, endpoint)
-	if err != nil {
-		return nil, fmt.Errorf("getting draft: %w", err)
-	}
-
-	if err := json.Unmarshal(by, &draft); err != nil {
-		return nil, fmt.Errorf("unmarshaling draft: %w", err)
-	}
-
-	return draft, nil
+	return getAndDecode[*Draft](ctx, c, endpoint)
 }
 
 // GetUserDrafts retrieves all drafts for a given user, sport, and season from the Sleeper API.
@@ -153,17 +141,7 @@ func (c *Client) GetUserDrafts(ctx context.Context, userID string, sport Sport, 
 
 	endpoint := c.buildEndpoint(endpointUserDrafts, userID, sport, season)
 
-	var drafts []*Draft
-	by, err := c.getRequest(ctx, endpoint)
-	if err != nil {
-		return nil, fmt.Errorf("getting drafts for user: %w", err)
-	}
-
-	if err := json.Unmarshal(by, &drafts); err != nil {
-		return nil, fmt.Errorf("unmarshaling drafts: %w", err)
-	}
-
-	return drafts, nil
+	return getAndDecode[[]*Draft](ctx, c, endpoint)
 }
 
 // GetLeagueDrafts retrieves all drafts for a given league from the Sleeper API.
@@ -176,14 +154,9 @@ func (c *Client) GetLeagueDrafts(ctx context.Context, leagueID string) ([]*Draft
 
 	endpoint := c.buildEndpoint(endpointLeagueDrafts, leagueID)
 
-	var drafts []*Draft
-	by, err := c.getRequest(ctx, endpoint)
+	drafts, err := getAndDecode[[]*Draft](ctx, c, endpoint)
 	if err != nil {
-		return nil, fmt.Errorf("getting drafts for league: %w", err)
-	}
-
-	if err := json.Unmarshal(by, &drafts); err != nil {
-		return nil, fmt.Errorf("unmarshaling drafts: %w", err)
+		return nil, err
 	}
 
 	if len(drafts) == 0 {
@@ -203,17 +176,7 @@ func (c *Client) GetDraftTradedPicks(ctx context.Context, draftID string) ([]*Tr
 
 	endpoint := c.buildEndpoint(endpointDraftTradedPicks, draftID)
 
-	var picks []*TradedDraftPick
-	by, err := c.getRequest(ctx, endpoint)
-	if err != nil {
-		return nil, fmt.Errorf("getting traded picks for draft: %w", err)
-	}
-
-	if err := json.Unmarshal(by, &picks); err != nil {
-		return nil, fmt.Errorf("unmarshaling traded picks: %w", err)
-	}
-
-	return picks, nil
+	return getAndDecode[[]*TradedDraftPick](ctx, c, endpoint)
 }
 
 // GetDraftPicks retrieves all picks for a given draft from the Sleeper API.
@@ -226,15 +189,5 @@ func (c *Client) GetDraftPicks(ctx context.Context, draftID string) ([]*DraftPic
 
 	endpoint := c.buildEndpoint(endpointDraftPicks, draftID)
 
-	var picks []*DraftPick
-	by, err := c.getRequest(ctx, endpoint)
-	if err != nil {
-		return nil, fmt.Errorf("getting picks for draft: %w", err)
-	}
-
-	if err := json.Unmarshal(by, &picks); err != nil {
-		return nil, fmt.Errorf("unmarshaling picks: %w", err)
-	}
-
-	return picks, nil
+	return getAndDecode[[]*DraftPick](ctx, c, endpoint)
 }

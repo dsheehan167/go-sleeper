@@ -88,7 +88,7 @@ func TestUnitPlayerValues_Get(t *testing.T) {
 			http.StatusInternalServerError,
 			``,
 			0,
-			"getting player values: API error: 500",
+			"API error: 500",
 			false,
 		},
 		{
@@ -102,7 +102,7 @@ func TestUnitPlayerValues_Get(t *testing.T) {
 			http.StatusOK,
 			`{"4034":"high"}`,
 			0,
-			"unmarshaling player values",
+			"unmarshaling response",
 			false,
 		},
 		{

@@ -2,7 +2,6 @@ package sleeper
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
 	"fmt"
 	"strconv"
@@ -96,14 +95,9 @@ type TrendingPlayerOptions struct {
 func (c *Client) ListNFLPlayers(ctx context.Context) (map[string]Player, error) {
 	endpoint := c.buildEndpoint(endpointNFLPlayers)
 
-	var players map[string]Player
-	by, err := c.getRequest(ctx, endpoint)
+	players, err := getAndDecode[map[string]Player](ctx, c, endpoint)
 	if err != nil {
-		return nil, fmt.Errorf("getting players: %w", err)
-	}
-
-	if err := json.Unmarshal(by, &players); err != nil {
-		return nil, fmt.Errorf("unmarshaling players: %w", err)
+		return nil, err
 	}
 
 	if players == nil {
@@ -147,14 +141,9 @@ func (c *Client) ListTrendingPlayers(ctx context.Context, sport Sport, trendingT
 		endpoint = addQueryParams(endpoint, queryParms)
 	}
 
-	var players []*Player
-	by, err := c.getRequest(ctx, endpoint)
+	players, err := getAndDecode[[]*Player](ctx, c, endpoint)
 	if err != nil {
-		return nil, fmt.Errorf("getting trending players: %w", err)
-	}
-
-	if err := json.Unmarshal(by, &players); err != nil {
-		return nil, fmt.Errorf("unmarshaling trending players: %w", err)
+		return nil, err
 	}
 
 	if len(players) == 0 {

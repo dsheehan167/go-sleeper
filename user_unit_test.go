@@ -64,7 +64,7 @@ func TestUnitUser_Get(t *testing.T) {
 			http.StatusNotFound,
 			``,
 			"",
-			"getting user: API error: 404",
+			"API error: 404",
 			false,
 		},
 		{
@@ -74,7 +74,7 @@ func TestUnitUser_Get(t *testing.T) {
 			http.StatusInternalServerError,
 			``,
 			"",
-			"getting user: API error: 500",
+			"API error: 500",
 			false,
 		},
 		{
@@ -84,7 +84,7 @@ func TestUnitUser_Get(t *testing.T) {
 			http.StatusOK,
 			`{"user_id":`,
 			"",
-			"unmarshaling user",
+			"unmarshaling response",
 			false,
 		},
 		{
@@ -94,7 +94,7 @@ func TestUnitUser_Get(t *testing.T) {
 			http.StatusOK,
 			`{"is_bot":"yes"}`,
 			"",
-			"unmarshaling user",
+			"unmarshaling response",
 			false,
 		},
 		{
@@ -233,7 +233,7 @@ func TestUnitUser_GetLeagues(t *testing.T) {
 			http.StatusBadGateway,
 			``,
 			0,
-			"getting leagues for user: API error: 502",
+			"API error: 502",
 			false,
 		},
 		{
@@ -245,7 +245,7 @@ func TestUnitUser_GetLeagues(t *testing.T) {
 			http.StatusOK,
 			`{"league_id":"1"}`,
 			0,
-			"unmarshaling leagues",
+			"unmarshaling response",
 			false,
 		},
 	}

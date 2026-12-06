@@ -2,9 +2,7 @@ package sleeper
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
-	"fmt"
 	"strings"
 )
 
@@ -33,14 +31,9 @@ func (c *Client) GetUser(ctx context.Context, identity string) (*User, error) {
 
 	endpoint := c.buildEndpoint(endpointUser, identity)
 
-	var user *User
-	by, err := c.getRequest(ctx, endpoint)
+	user, err := getAndDecode[*User](ctx, c, endpoint)
 	if err != nil {
-		return nil, fmt.Errorf("getting user: %w", err)
-	}
-
-	if err := json.Unmarshal(by, &user); err != nil {
-		return nil, fmt.Errorf("unmarshaling user: %w", err)
+		return nil, err
 	}
 
 	if user == nil {
@@ -69,15 +62,5 @@ func (c *Client) GetUserLeagues(ctx context.Context, userID string, sport Sport,
 
 	endpoint := c.buildEndpoint(endpointUserLeagues, userID, sport, season)
 
-	var leagues []*League
-	by, err := c.getRequest(ctx, endpoint)
-	if err != nil {
-		return nil, fmt.Errorf("getting leagues for user: %w", err)
-	}
-
-	if err := json.Unmarshal(by, &leagues); err != nil {
-		return nil, fmt.Errorf("unmarshaling leagues: %w", err)
-	}
-
-	return leagues, nil
+	return getAndDecode[[]*League](ctx, c, endpoint)
 }
