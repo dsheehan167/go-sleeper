@@ -20,7 +20,7 @@ func (c *Client) GetAvatarImage(ctx context.Context, avatarID string) ([]byte, e
 	}
 
 	endpoint := fmt.Sprintf("%s/%s", avatarBaseURL, pathSegment(avatarID))
-	return c.getRequest(ctx, endpoint)
+	return c.getBody(ctx, endpoint)
 }
 
 // GetAvatarThumbnail downloads the thumbnail avatar image and returns the raw bytes
@@ -31,5 +31,5 @@ func (c *Client) GetAvatarThumbnail(ctx context.Context, avatarID string) ([]byt
 	}
 
 	endpoint := fmt.Sprintf("%s/%s", avatarThumbnailURL, pathSegment(avatarID))
-	return c.getRequest(ctx, endpoint)
+	return c.getBody(ctx, endpoint)
 }
