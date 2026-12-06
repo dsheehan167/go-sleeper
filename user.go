@@ -67,7 +67,7 @@ func (c *Client) GetUserLeagues(ctx context.Context, userID string, sport Sport,
 		return nil, errors.New(strings.Join(errs, "\n"))
 	}
 
-	endpoint := c.buildEndpoint(endpointUserLeagues, userID, sport, season)
+	endpoint := c.buildEndpoint(endpointUserLeagues, userID, string(sport), season)
 
 	var leagues []*League
 	by, err := c.getRequest(ctx, endpoint)

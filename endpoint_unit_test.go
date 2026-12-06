@@ -9,7 +9,7 @@ func TestUnitEndpoint_Build(t *testing.T) {
 	tt := []struct {
 		testcase string
 		template string
-		args     []any
+		segments []string
 		expected string
 	}{
 		{
@@ -21,43 +21,43 @@ func TestUnitEndpoint_Build(t *testing.T) {
 		{
 			"string arg",
 			endpointUser,
-			[]any{"sleeperuser"},
+			[]string{"sleeperuser"},
 			"https://api.sleeper.app/v1/user/sleeperuser",
 		},
 		{
-			"string and int args",
+			"numeric segment",
 			endpointLeagueMatchups,
-			[]any{"123", 4},
+			[]string{"123", "4"},
 			"https://api.sleeper.app/v1/league/123/matchups/4",
 		},
 		{
-			"typed string args",
+			"sport segment",
 			endpointUserLeagues,
-			[]any{"42", SportNFL, "2024"},
+			[]string{"42", string(SportNFL), "2024"},
 			"https://api.sleeper.app/v1/user/42/leagues/nfl/2024",
 		},
 		{
 			"query delimiter in arg is escaped",
 			endpointUser,
-			[]any{"abc?limit=1"},
+			[]string{"abc?limit=1"},
 			"https://api.sleeper.app/v1/user/abc%3Flimit=1",
 		},
 		{
 			"fragment delimiter in arg is escaped",
 			endpointLeagueRosters,
-			[]any{"123/users#"},
+			[]string{"123/users#"},
 			"https://api.sleeper.app/v1/league/123%2Fusers%23/rosters",
 		},
 		{
 			"slashes and dot segments stay in one segment",
 			endpointUser,
-			[]any{"abc/../../players/nfl"},
+			[]string{"abc/../../players/nfl"},
 			"https://api.sleeper.app/v1/user/abc%2F..%2F..%2Fplayers%2Fnfl",
 		},
 		{
 			"bare dot-dot segment is percent-encoded",
 			endpointUser,
-			[]any{".."},
+			[]string{".."},
 			"https://api.sleeper.app/v1/user/%2E%2E",
 		},
 	}
@@ -66,7 +66,7 @@ func TestUnitEndpoint_Build(t *testing.T) {
 
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
-			endpoint := client.buildEndpoint(tc.template, tc.args...)
+			endpoint := client.buildEndpoint(tc.template, tc.segments...)
 			if endpoint != tc.expected {
 				t.Errorf("expected endpoint %q, got %q", tc.expected, endpoint)
 				return

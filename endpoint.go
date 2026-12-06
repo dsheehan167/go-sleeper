@@ -17,8 +17,8 @@ const (
 	endpointLeague               = "/league/%s"
 	endpointLeagueRosters        = "/league/%s/rosters"
 	endpointLeagueUsers          = "/league/%s/users"
-	endpointLeagueMatchups       = "/league/%s/matchups/%d"
-	endpointLeagueTransactions   = "/league/%s/transactions/%d"
+	endpointLeagueMatchups       = "/league/%s/matchups/%s"
+	endpointLeagueTransactions   = "/league/%s/transactions/%s"
 	endpointLeagueTradedPicks    = "/league/%s/traded_picks"
 	endpointLeagueWinnersBracket = "/league/%s/winners_bracket"
 	endpointLeagueLosersBracket  = "/league/%s/losers_bracket"
@@ -50,23 +50,18 @@ const (
 	queryParamPosition      = "position[]"
 )
 
-func (c *Client) buildEndpoint(template string, args ...any) string {
-	return buildURL(c.baseURL, template, args...)
+func (c *Client) buildEndpoint(template string, segments ...string) string {
+	return buildURL(c.baseURL, template, segments...)
 }
 
-// buildURL fills template with args, escaping each non-integer argument as a
+// buildURL fills each %s in template with the matching segment, escaped as a
 // single path segment, and appends the result to base. Escaping keeps a
 // caller-supplied ID from adding segments, a query or a fragment, or from
 // stepping to another endpoint with dot segments.
-func buildURL(base, template string, args ...any) string {
-	escaped := make([]any, len(args))
-	for i, arg := range args {
-		switch v := arg.(type) {
-		case int, int64:
-			escaped[i] = v
-		default:
-			escaped[i] = pathSegment(fmt.Sprint(v))
-		}
+func buildURL(base, template string, segments ...string) string {
+	escaped := make([]any, len(segments))
+	for i, s := range segments {
+		escaped[i] = pathSegment(s)
 	}
 	return base + fmt.Sprintf(template, escaped...)
 }

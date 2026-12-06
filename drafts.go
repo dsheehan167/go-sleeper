@@ -151,7 +151,7 @@ func (c *Client) GetUserDrafts(ctx context.Context, userID string, sport Sport, 
 		return nil, errors.New(strings.Join(errs, "\n"))
 	}
 
-	endpoint := c.buildEndpoint(endpointUserDrafts, userID, sport, season)
+	endpoint := c.buildEndpoint(endpointUserDrafts, userID, string(sport), season)
 
 	var drafts []*Draft
 	by, err := c.getRequest(ctx, endpoint)
