@@ -40,10 +40,11 @@ type PlayerValuesOptions struct {
 // For actual average draft positions, use the adp_* stats from ListProjections.
 //
 // The format is the only scoring dimension the endpoint supports; there are no
-// finer-grained variants (TEP, superflex, best ball) — unknown formats and query
-// parameters are silently ignored and return an empty result. NFL supports all
-// scoring formats; other sports may only return data for ScoringFormatStandard
-// and the current season.
+// finer-grained variants (TEP, superflex, best ball). The endpoint ignores
+// unknown query parameters and returns nothing for unknown seasons or formats,
+// which GetPlayerValues reports as an error. NFL supports all scoring formats;
+// other sports may only return data for ScoringFormatStandard and the current
+// season.
 func (c *Client) GetPlayerValues(ctx context.Context, sport Sport, season string, format ScoringFormat, options PlayerValuesOptions) (map[string]float64, error) {
 	var errs []string
 	if sport == "" {
@@ -70,8 +71,6 @@ func (c *Client) GetPlayerValues(ctx context.Context, sport Sport, season string
 		return nil, err
 	}
 
-	// The endpoint returns an empty object (not an error) for unknown
-	// seasons or formats.
 	if len(values) == 0 {
 		return nil, errors.New("player values not found: check that the season and format are valid")
 	}

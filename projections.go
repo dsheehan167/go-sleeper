@@ -54,13 +54,11 @@ type ProjectionStats struct {
 	ADPIDP1QB          float64 `json:"adp_idp_1qb,omitempty"`
 	ADPRookie          float64 `json:"adp_rookie,omitempty"`
 
-	// Projected fantasy points per scoring format
 	GamesPlayed float64 `json:"gp,omitempty"`
 	PtsStandard float64 `json:"pts_std,omitempty"`
 	PtsHalfPPR  float64 `json:"pts_half_ppr,omitempty"`
 	PtsPPR      float64 `json:"pts_ppr,omitempty"`
 
-	// Passing
 	PassAtt        float64 `json:"pass_att,omitempty"`
 	PassCmp        float64 `json:"pass_cmp,omitempty"`
 	PassCmpPct     float64 `json:"cmp_pct,omitempty"`
@@ -71,14 +69,13 @@ type ProjectionStats struct {
 	PassFirstDowns float64 `json:"pass_fd,omitempty"`
 	Pass2Pt        float64 `json:"pass_2pt,omitempty"`
 
-	// Rushing
 	RushAtt        float64 `json:"rush_att,omitempty"`
 	RushYd         float64 `json:"rush_yd,omitempty"`
 	RushTD         float64 `json:"rush_td,omitempty"`
 	RushFirstDowns float64 `json:"rush_fd,omitempty"`
 	Rush2Pt        float64 `json:"rush_2pt,omitempty"`
 
-	// Receiving (rec_N_M buckets are receptions by yardage gained)
+	// The RecNToM buckets count receptions by yards gained.
 	Rec           float64 `json:"rec,omitempty"`
 	RecYd         float64 `json:"rec_yd,omitempty"`
 	RecTD         float64 `json:"rec_td,omitempty"`
@@ -91,15 +88,12 @@ type ProjectionStats struct {
 	Rec30To39     float64 `json:"rec_30_39,omitempty"`
 	Rec40Plus     float64 `json:"rec_40p,omitempty"`
 
-	// Reception bonuses by position
 	BonusRecRB float64 `json:"bonus_rec_rb,omitempty"`
 	BonusRecTE float64 `json:"bonus_rec_te,omitempty"`
 	BonusRecWR float64 `json:"bonus_rec_wr,omitempty"`
 
-	// Fumbles
 	FumLost float64 `json:"fum_lost,omitempty"`
 
-	// Kicking
 	XPM          float64 `json:"xpm,omitempty"`
 	XPMiss       float64 `json:"xpmiss,omitempty"`
 	FGM40To49    float64 `json:"fgm_40_49,omitempty"`
@@ -108,7 +102,6 @@ type ProjectionStats struct {
 	FGMiss40To49 float64 `json:"fgmiss_40_49,omitempty"`
 	FGMiss50Plus float64 `json:"fgmiss_50p,omitempty"`
 
-	// Team defense / special teams (DEF)
 	DefSack        float64 `json:"sack,omitempty"`
 	DefInt         float64 `json:"int,omitempty"`
 	DefFumRec      float64 `json:"fum_rec,omitempty"`
@@ -120,7 +113,6 @@ type ProjectionStats struct {
 	DefPtsAllow0   float64 `json:"pts_allow_0,omitempty"`
 	DefYdsAllow100 float64 `json:"yds_allow_0_100,omitempty"`
 
-	// Individual defensive players (IDP)
 	IDPTackle       float64 `json:"idp_tkl,omitempty"`
 	IDPTackleSolo   float64 `json:"idp_tkl_solo,omitempty"`
 	IDPTackleAssist float64 `json:"idp_tkl_ast,omitempty"`
@@ -200,6 +192,9 @@ type ProjectionOptions struct {
 // Each entry's Stats holds projected season stats alongside the player's
 // average draft position in every league format. To build a ranked ADP list,
 // keep entries where Stats.ADP(adpType) < ADPUndrafted and sort ascending.
+//
+// An unknown sport returns an error. An unknown season returns entries with
+// empty Stats.
 func (c *Client) ListProjections(ctx context.Context, sport Sport, season string, options ProjectionOptions) ([]PlayerProjection, error) {
 	var errs []string
 	if sport == "" {
@@ -231,8 +226,6 @@ func (c *Client) ListProjections(ctx context.Context, sport Sport, season string
 		return nil, err
 	}
 
-	// Unknown sports return an empty array. Unknown seasons still return
-	// player entries, just with empty Stats maps.
 	if len(projections) == 0 {
 		return nil, errors.New("projections not found: check that the sport is valid")
 	}

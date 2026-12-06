@@ -12,7 +12,6 @@ import (
 	"time"
 )
 
-// blockUntilDone holds the response until the client gives up on the request.
 func blockUntilDone(w http.ResponseWriter, r *http.Request) {
 	select {
 	case <-r.Context().Done():
@@ -179,7 +178,7 @@ func TestUnitClient_GetRequestSetup(t *testing.T) {
 			func(_ *testing.T) (*Client, string) {
 				return &Client{}, "/test"
 			},
-			"http client is not initialised",
+			"http client is not initialized",
 			false,
 		},
 		{
@@ -343,21 +342,21 @@ func TestUnitClient_GetRequestCancellation(t *testing.T) {
 	}
 }
 
+const timerSlack = 10 * time.Millisecond
+
 func TestUnitClient_RateLimit(t *testing.T) {
 	tt := []struct {
-		testcase       string
-		config         Config
-		requests       int
-		lastTimeout    time.Duration
-		wantMinElapsed time.Duration
-		wantServed     int32
-		shouldPass     bool
+		testcase    string
+		config      Config
+		requests    int
+		lastTimeout time.Duration
+		wantServed  int32
+		shouldPass  bool
 	}{
 		{
 			"burst serves requests without waiting",
 			Config{RateLimitRPS: 1, RateLimitBurst: 3},
 			3,
-			0,
 			0,
 			3,
 			true,
@@ -367,7 +366,6 @@ func TestUnitClient_RateLimit(t *testing.T) {
 			Config{RateLimitRPS: 20, RateLimitBurst: 1},
 			3,
 			0,
-			90 * time.Millisecond, // two waits of 50ms each, with scheduling slack
 			3,
 			true,
 		},
@@ -376,7 +374,6 @@ func TestUnitClient_RateLimit(t *testing.T) {
 			Config{RateLimitRPS: 1, RateLimitBurst: 1},
 			2,
 			100 * time.Millisecond,
-			0,
 			1,
 			false,
 		},
@@ -385,7 +382,6 @@ func TestUnitClient_RateLimit(t *testing.T) {
 			Config{RateLimitRPS: 1, RateLimitBurst: 3},
 			4,
 			100 * time.Millisecond,
-			0,
 			3,
 			false,
 		},
@@ -432,8 +428,10 @@ func TestUnitClient_RateLimit(t *testing.T) {
 				return
 			}
 
-			if elapsed < tc.wantMinElapsed {
-				t.Errorf("expected requests to take at least %v, took %v", tc.wantMinElapsed, elapsed)
+			waits := max(tc.requests-tc.config.RateLimitBurst, 0)
+			wantMinElapsed := time.Duration(float64(waits)/tc.config.RateLimitRPS*float64(time.Second)) - timerSlack
+			if elapsed < wantMinElapsed {
+				t.Errorf("expected requests to take at least %v, took %v", wantMinElapsed, elapsed)
 				return
 			}
 		})

@@ -18,10 +18,10 @@ const (
 
 // SportState describes the current season and week for a sport.
 type SportState struct {
-	Week               int            `json:"week,omitempty"`              // week
+	Week               int            `json:"week,omitempty"`
 	SeasonType         string         `json:"season_type,omitempty"`       // pre, post, regular
 	SeasonStartDate    string         `json:"season_start_date,omitempty"` // regular season start
-	Season             string         `json:"season,omitempty"`            // current season
+	Season             string         `json:"season,omitempty"`
 	PreviousSeason     FlexibleString `json:"previous_season,omitempty"`
 	Leg                int            `json:"leg,omitempty"`                  // week of regular season
 	LeagueSeason       string         `json:"league_season,omitempty"`        // active season for leagues
