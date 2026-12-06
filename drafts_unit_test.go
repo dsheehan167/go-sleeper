@@ -54,7 +54,7 @@ func TestUnitDraft_Get(t *testing.T) {
 			http.StatusNotFound,
 			``,
 			"",
-			"getting draft: API error: 404",
+			"API error: 404",
 			false,
 		},
 		{
@@ -64,7 +64,7 @@ func TestUnitDraft_Get(t *testing.T) {
 			http.StatusOK,
 			`{"draft_id":257270637750382592}`,
 			"",
-			"unmarshaling draft",
+			"unmarshaling response",
 			false,
 		},
 	}
@@ -174,7 +174,7 @@ func TestUnitDraft_UserDrafts(t *testing.T) {
 			http.StatusInternalServerError,
 			``,
 			0,
-			"getting drafts for user: API error: 500",
+			"API error: 500",
 			false,
 		},
 		{
@@ -186,7 +186,7 @@ func TestUnitDraft_UserDrafts(t *testing.T) {
 			http.StatusOK,
 			`{"draft_id":"1"}`,
 			0,
-			"unmarshaling drafts",
+			"unmarshaling response",
 			false,
 		},
 	}
@@ -289,7 +289,7 @@ func TestUnitDraft_LeagueDrafts(t *testing.T) {
 			http.StatusNotFound,
 			``,
 			0,
-			"getting drafts for league: API error: 404",
+			"API error: 404",
 			false,
 		},
 		{
@@ -299,7 +299,7 @@ func TestUnitDraft_LeagueDrafts(t *testing.T) {
 			http.StatusInternalServerError,
 			``,
 			0,
-			"getting drafts for league: API error: 500",
+			"API error: 500",
 			false,
 		},
 		{
@@ -309,7 +309,7 @@ func TestUnitDraft_LeagueDrafts(t *testing.T) {
 			http.StatusOK,
 			`{"draft_id":"1"}`,
 			0,
-			"unmarshaling drafts",
+			"unmarshaling response",
 			false,
 		},
 	}
@@ -412,7 +412,7 @@ func TestUnitDraft_TradedPicks(t *testing.T) {
 			http.StatusNotFound,
 			``,
 			0,
-			"getting traded picks for draft: API error: 404",
+			"API error: 404",
 			false,
 		},
 		{
@@ -422,7 +422,7 @@ func TestUnitDraft_TradedPicks(t *testing.T) {
 			http.StatusInternalServerError,
 			``,
 			0,
-			"getting traded picks for draft: API error: 500",
+			"API error: 500",
 			false,
 		},
 		{
@@ -432,7 +432,7 @@ func TestUnitDraft_TradedPicks(t *testing.T) {
 			http.StatusOK,
 			`[{"owner_id":"two"}]`,
 			0,
-			"unmarshaling traded picks",
+			"unmarshaling response",
 			false,
 		},
 	}
@@ -535,7 +535,7 @@ func TestUnitDraft_Picks(t *testing.T) {
 			http.StatusNotFound,
 			``,
 			0,
-			"getting picks for draft: API error: 404",
+			"API error: 404",
 			false,
 		},
 		{
@@ -545,7 +545,7 @@ func TestUnitDraft_Picks(t *testing.T) {
 			http.StatusInternalServerError,
 			``,
 			0,
-			"getting picks for draft: API error: 500",
+			"API error: 500",
 			false,
 		},
 		{
@@ -555,7 +555,7 @@ func TestUnitDraft_Picks(t *testing.T) {
 			http.StatusOK,
 			`[{"pick_no":"one"}]`,
 			0,
-			"unmarshaling picks",
+			"unmarshaling response",
 			false,
 		},
 	}

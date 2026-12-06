@@ -65,7 +65,7 @@ func (c *Client) GetPlayerValues(ctx context.Context, sport Sport, season string
 		queryParamIsDynasty: strconv.FormatBool(options.IsDynasty),
 	})
 
-	values, err := getJSON[map[string]float64](ctx, c, endpoint, "player values")
+	values, err := getJSON[map[string]float64](ctx, c, endpoint)
 	if err != nil {
 		return nil, err
 	}

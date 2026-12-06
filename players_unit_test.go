@@ -36,7 +36,7 @@ func TestUnitPlayer_List(t *testing.T) {
 			http.StatusInternalServerError,
 			``,
 			0,
-			"getting players: API error: 500",
+			"API error: 500",
 			false,
 		},
 		{
@@ -44,7 +44,7 @@ func TestUnitPlayer_List(t *testing.T) {
 			http.StatusOK,
 			`[{"player_id":"4034"}]`,
 			0,
-			"unmarshaling players",
+			"unmarshaling response",
 			false,
 		},
 		{
@@ -202,7 +202,7 @@ func TestUnitPlayer_ListTrending(t *testing.T) {
 			http.StatusInternalServerError,
 			``,
 			0,
-			"getting trending players: API error: 500",
+			"API error: 500",
 			false,
 		},
 		{
@@ -215,7 +215,7 @@ func TestUnitPlayer_ListTrending(t *testing.T) {
 			http.StatusOK,
 			`{"player_id":"1"}`,
 			0,
-			"unmarshaling trending players",
+			"unmarshaling response",
 			false,
 		},
 		{
