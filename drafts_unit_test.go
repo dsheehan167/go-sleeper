@@ -67,6 +67,16 @@ func TestUnitDraft_Get(t *testing.T) {
 			"unmarshaling response",
 			false,
 		},
+		{
+			"null body",
+			"257270637750382592",
+			"/v1/draft/257270637750382592",
+			http.StatusOK,
+			`null`,
+			"",
+			"draft not found",
+			false,
+		},
 	}
 
 	for _, tc := range tt {

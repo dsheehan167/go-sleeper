@@ -115,7 +115,16 @@ func (c *Client) GetDraft(ctx context.Context, draftID string) (*Draft, error) {
 
 	endpoint := c.buildEndpoint(endpointDraft, draftID)
 
-	return getAndDecode[*Draft](ctx, c, endpoint)
+	draft, err := getAndDecode[*Draft](ctx, c, endpoint)
+	if err != nil {
+		return nil, err
+	}
+
+	if draft == nil {
+		return nil, errors.New("draft not found")
+	}
+
+	return draft, nil
 }
 
 // GetUserDrafts retrieves all drafts for a given user, sport, and season from the Sleeper API.
