@@ -119,11 +119,15 @@ func (c *Client) ListNFLPlayers(ctx context.Context) (map[string]Player, error) 
 		if err != nil {
 			return nil, fmt.Errorf("unmarshaling response: %w", err)
 		}
+		key, ok := keyTok.(string)
+		if !ok {
+			return nil, fmt.Errorf("unmarshaling response: expected string key, got %v", keyTok)
+		}
 		var p Player
 		if err := dec.Decode(&p); err != nil {
 			return nil, fmt.Errorf("unmarshaling response: %w", err)
 		}
-		players[keyTok.(string)] = p
+		players[key] = p
 	}
 
 	if _, err := dec.Token(); err != nil {
