@@ -55,6 +55,38 @@ func TestUnitPlayer_List(t *testing.T) {
 			"players not found",
 			false,
 		},
+		{
+			"empty body",
+			http.StatusOK,
+			``,
+			0,
+			"unmarshaling response",
+			false,
+		},
+		{
+			"truncated object",
+			http.StatusOK,
+			`{"4034":{"player_id":"4034"}`,
+			0,
+			"unmarshaling response",
+			false,
+		},
+		{
+			"malformed key",
+			http.StatusOK,
+			`{,"4034":{"player_id":"4034"}}`,
+			0,
+			"unmarshaling response",
+			false,
+		},
+		{
+			"bad player value",
+			http.StatusOK,
+			`{"4034":"not a player"}`,
+			0,
+			"unmarshaling response",
+			false,
+		},
 	}
 
 	for _, tc := range tt {
