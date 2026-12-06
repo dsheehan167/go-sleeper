@@ -3,7 +3,6 @@ package sleeper
 import (
 	"fmt"
 	"net/url"
-	"strings"
 )
 
 const (
@@ -64,10 +63,15 @@ func (c *Client) buildEndpoint(template string, args ...any) string {
 }
 
 // pathSegment escapes s for use as exactly one URL path segment. url.PathEscape
-// leaves "." and ".." unchanged, so dots are percent-encoded in those cases.
+// escapes every character that could change a URL's structure except dots, so
+// the dot segments "." and ".." are percent-encoded here. The empty string is
+// returned unchanged; callers reject empty IDs before building an endpoint.
 func pathSegment(s string) string {
-	if s == "." || s == ".." {
-		return strings.ReplaceAll(s, ".", "%2E")
+	switch s {
+	case ".":
+		return "%2E"
+	case "..":
+		return "%2E%2E"
 	}
 	return url.PathEscape(s)
 }
