@@ -54,7 +54,6 @@ type DraftSettings struct {
 	Rounds                int `json:"rounds"`
 	Teams                 int `json:"teams"`
 
-	// Roster slots - NFL
 	SlotsBN        int `json:"slots_bn,omitempty"`
 	SlotsFlex      int `json:"slots_flex,omitempty"`
 	SlotsQB        int `json:"slots_qb,omitempty"`
@@ -65,7 +64,6 @@ type DraftSettings struct {
 	SlotsDEF       int `json:"slots_def,omitempty"`
 	SlotsK         int `json:"slots_k,omitempty"`
 
-	// Roster slots - NBA
 	SlotsC    int `json:"slots_c,omitempty"`
 	SlotsF    int `json:"slots_f,omitempty"`
 	SlotsG    int `json:"slots_g,omitempty"`

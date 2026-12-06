@@ -38,16 +38,13 @@ type Config struct {
 }
 
 const (
-	defaultTimeout      = 30   // Default timeout in seconds
-	defaultRateLimitRPS = 15.0 // 15 requests per second
-	defaultBurst        = 30   // Allow burst of 30 requests
+	defaultTimeout      = 30 * time.Second
+	defaultRateLimitRPS = 15.0
+	defaultBurst        = 30
 )
 
 // NewClient creates a new Client using the provided configuration.
-//
-// ctx is currently unused; it is part of the public signature so that
-// initialization can honor cancellation in future without an API break.
-func NewClient(ctx context.Context, config Config) (*Client, error) { //nolint:revive // ctx is reserved for future use; see doc comment.
+func NewClient(_ context.Context, config Config) (*Client, error) {
 	if err := config.validate(); err != nil {
 		return nil, fmt.Errorf("invalid config: %w", err)
 	}
@@ -66,7 +63,6 @@ func NewClient(ctx context.Context, config Config) (*Client, error) { //nolint:r
 	}, nil
 }
 
-// validate checks if the Config fields are valid.
 func (c *Config) validate() error {
 	var errs []string
 	if c.Timeout < 0 {
@@ -86,10 +82,9 @@ func (c *Config) validate() error {
 	return nil
 }
 
-// setDefaults applies default values to zero-valued config fields
 func (c *Config) setDefaults() {
 	if c.Timeout == 0 {
-		c.Timeout = defaultTimeout * time.Second
+		c.Timeout = defaultTimeout
 	}
 	if c.APIVersion == "" {
 		c.APIVersion = APIVersion1

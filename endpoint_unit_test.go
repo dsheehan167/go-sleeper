@@ -155,8 +155,6 @@ func TestUnitEndpoint_AddQueryParams(t *testing.T) {
 	}
 }
 
-// TestUnitEndpoint_EscapedRequestLine checks the request a crafted ID actually
-// produces on the wire: one escaped segment, no extra query, nothing dropped.
 func TestUnitEndpoint_EscapedRequestLine(t *testing.T) {
 	var gotURI string
 	client := newUnitTestClient(t, Config{}, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -174,10 +172,6 @@ func TestUnitEndpoint_EscapedRequestLine(t *testing.T) {
 	}
 }
 
-// TestUnitEndpoint_EmptyPathArgsSendNoRequest checks that every method rejects
-// an empty value for each argument that becomes a URL path segment before any
-// request is sent. pathSegment leaves "" unchanged, so an empty ID that got
-// through would produce a URL with an empty segment such as /league//rosters.
 func TestUnitEndpoint_EmptyPathArgsSendNoRequest(t *testing.T) {
 	tt := []struct {
 		testcase string

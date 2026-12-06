@@ -58,7 +58,6 @@ type Player struct {
 	Hashtag               string          `json:"hashtag"`
 	Metadata              *PlayerMetadata `json:"metadata"`
 
-	// Third-party IDs
 	ESPNID        *int    `json:"espn_id"`
 	YahooID       *int    `json:"yahoo_id"`
 	RotowireID    *int    `json:"rotowire_id"`
