@@ -2,9 +2,7 @@ package sleeper
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
-	"fmt"
 )
 
 // Sport identifies a sport supported by the Sleeper API.
@@ -40,14 +38,9 @@ func (c *Client) GetSportState(ctx context.Context, sport Sport) (*SportState, e
 
 	endpoint := c.buildEndpoint(endpointSportState, string(sport))
 
-	var state *SportState
-	by, err := c.getRequest(ctx, endpoint)
+	state, err := getAndDecode[*SportState](ctx, c, endpoint)
 	if err != nil {
-		return nil, fmt.Errorf("getting sport state: %w", err)
-	}
-
-	if err := json.Unmarshal(by, &state); err != nil {
-		return nil, fmt.Errorf("unmarshaling sport state: %w", err)
+		return nil, err
 	}
 
 	if state == nil {

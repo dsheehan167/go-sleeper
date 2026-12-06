@@ -2,7 +2,6 @@ package sleeper
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
 	"fmt"
 	"strconv"
@@ -66,14 +65,9 @@ func (c *Client) GetPlayerValues(ctx context.Context, sport Sport, season string
 		queryParamIsDynasty: strconv.FormatBool(options.IsDynasty),
 	})
 
-	var values map[string]float64
-	by, err := c.getRequest(ctx, endpoint)
+	values, err := getAndDecode[map[string]float64](ctx, c, endpoint)
 	if err != nil {
-		return nil, fmt.Errorf("getting player values: %w", err)
-	}
-
-	if err := json.Unmarshal(by, &values); err != nil {
-		return nil, fmt.Errorf("unmarshaling player values: %w", err)
+		return nil, err
 	}
 
 	// The endpoint returns an empty object (not an error) for unknown

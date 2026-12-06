@@ -74,7 +74,7 @@ func TestUnitProjections_List(t *testing.T) {
 			``,
 			0,
 			0,
-			"getting projections: API error: 500",
+			"API error: 500",
 			false,
 		},
 		{
@@ -88,7 +88,7 @@ func TestUnitProjections_List(t *testing.T) {
 			`[{"stats":{"adp_ppr":"first"}}]`,
 			0,
 			0,
-			"unmarshaling projections",
+			"unmarshaling response",
 			false,
 		},
 		{

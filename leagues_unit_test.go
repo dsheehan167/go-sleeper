@@ -54,7 +54,7 @@ func TestUnitLeague_Get(t *testing.T) {
 			http.StatusNotFound,
 			``,
 			"",
-			"getting league: API error: 404",
+			"API error: 404",
 			false,
 		},
 		{
@@ -64,7 +64,7 @@ func TestUnitLeague_Get(t *testing.T) {
 			http.StatusInternalServerError,
 			``,
 			"",
-			"getting league: API error: 500",
+			"API error: 500",
 			false,
 		},
 		{
@@ -74,7 +74,7 @@ func TestUnitLeague_Get(t *testing.T) {
 			http.StatusOK,
 			`{"name":42}`,
 			"",
-			"unmarshaling league",
+			"unmarshaling response",
 			false,
 		},
 	}
@@ -178,7 +178,7 @@ func TestUnitLeague_GetMatchups(t *testing.T) {
 			http.StatusInternalServerError,
 			``,
 			0,
-			"getting league matchups: API error: 500",
+			"API error: 500",
 			false,
 		},
 		{
@@ -189,7 +189,7 @@ func TestUnitLeague_GetMatchups(t *testing.T) {
 			http.StatusOK,
 			`[{"points":"lots"}]`,
 			0,
-			"unmarshaling league matchups",
+			"unmarshaling response",
 			false,
 		},
 	}
@@ -288,7 +288,7 @@ func TestUnitLeague_GetTransactions(t *testing.T) {
 			http.StatusInternalServerError,
 			``,
 			0,
-			"getting league transactions: API error: 500",
+			"API error: 500",
 			false,
 		},
 		{
@@ -299,7 +299,7 @@ func TestUnitLeague_GetTransactions(t *testing.T) {
 			http.StatusOK,
 			`[{"transaction_id":1}]`,
 			0,
-			"unmarshaling league transactions",
+			"unmarshaling response",
 			false,
 		},
 	}
@@ -402,7 +402,7 @@ func TestUnitLeague_GetRosters(t *testing.T) {
 			http.StatusNotFound,
 			``,
 			0,
-			"getting league rosters: API error: 404",
+			"API error: 404",
 			false,
 		},
 		{
@@ -412,7 +412,7 @@ func TestUnitLeague_GetRosters(t *testing.T) {
 			http.StatusInternalServerError,
 			``,
 			0,
-			"getting league rosters: API error: 500",
+			"API error: 500",
 			false,
 		},
 		{
@@ -422,7 +422,7 @@ func TestUnitLeague_GetRosters(t *testing.T) {
 			http.StatusOK,
 			`[{"roster_id":"one"}]`,
 			0,
-			"unmarshaling league rosters",
+			"unmarshaling response",
 			false,
 		},
 	}
@@ -525,7 +525,7 @@ func TestUnitLeague_GetUsers(t *testing.T) {
 			http.StatusNotFound,
 			``,
 			0,
-			"getting league users: API error: 404",
+			"API error: 404",
 			false,
 		},
 		{
@@ -535,7 +535,7 @@ func TestUnitLeague_GetUsers(t *testing.T) {
 			http.StatusInternalServerError,
 			``,
 			0,
-			"getting league users: API error: 500",
+			"API error: 500",
 			false,
 		},
 		{
@@ -545,7 +545,7 @@ func TestUnitLeague_GetUsers(t *testing.T) {
 			http.StatusOK,
 			`{"user_id":"1"}`,
 			0,
-			"unmarshaling league users",
+			"unmarshaling response",
 			false,
 		},
 	}
@@ -648,7 +648,7 @@ func TestUnitLeague_GetTradedPicks(t *testing.T) {
 			http.StatusNotFound,
 			``,
 			0,
-			"getting traded picks: API error: 404",
+			"API error: 404",
 			false,
 		},
 		{
@@ -658,7 +658,7 @@ func TestUnitLeague_GetTradedPicks(t *testing.T) {
 			http.StatusInternalServerError,
 			``,
 			0,
-			"getting traded picks: API error: 500",
+			"API error: 500",
 			false,
 		},
 		{
@@ -668,7 +668,7 @@ func TestUnitLeague_GetTradedPicks(t *testing.T) {
 			http.StatusOK,
 			`[{"round":"first"}]`,
 			0,
-			"unmarshaling traded picks",
+			"unmarshaling response",
 			false,
 		},
 	}
@@ -771,7 +771,7 @@ func TestUnitLeague_GetWinnersBracket(t *testing.T) {
 			http.StatusNotFound,
 			``,
 			0,
-			"getting winners bracket: API error: 404",
+			"API error: 404",
 			false,
 		},
 		{
@@ -781,7 +781,7 @@ func TestUnitLeague_GetWinnersBracket(t *testing.T) {
 			http.StatusInternalServerError,
 			``,
 			0,
-			"getting winners bracket: API error: 500",
+			"API error: 500",
 			false,
 		},
 		{
@@ -791,7 +791,7 @@ func TestUnitLeague_GetWinnersBracket(t *testing.T) {
 			http.StatusOK,
 			`[{"r":1`,
 			0,
-			"unmarshaling winners bracket",
+			"unmarshaling response",
 			false,
 		},
 	}
@@ -894,7 +894,7 @@ func TestUnitLeague_GetLosersBracket(t *testing.T) {
 			http.StatusNotFound,
 			``,
 			0,
-			"getting losers bracket: API error: 404",
+			"API error: 404",
 			false,
 		},
 		{
@@ -904,7 +904,7 @@ func TestUnitLeague_GetLosersBracket(t *testing.T) {
 			http.StatusInternalServerError,
 			``,
 			0,
-			"getting losers bracket: API error: 500",
+			"API error: 500",
 			false,
 		},
 		{
@@ -914,7 +914,7 @@ func TestUnitLeague_GetLosersBracket(t *testing.T) {
 			http.StatusOK,
 			`[{"t1":"five"}]`,
 			0,
-			"unmarshaling losers bracket",
+			"unmarshaling response",
 			false,
 		},
 	}
