@@ -3,6 +3,7 @@ package sleeper
 import (
 	"fmt"
 	"net/url"
+	"strings"
 )
 
 const (
@@ -65,22 +66,19 @@ func pathSegment(s string) string {
 }
 
 func addQueryParams(endpoint string, params map[string]string) string {
-	if len(params) == 0 {
-		return endpoint
-	}
-
-	u, err := url.Parse(endpoint)
-	if err != nil {
-		return endpoint
-	}
-
-	q := u.Query()
+	q := url.Values{}
 	for key, value := range params {
 		if value != "" {
 			q.Add(key, value)
 		}
 	}
+	if len(q) == 0 {
+		return endpoint
+	}
 
-	u.RawQuery = q.Encode()
-	return u.String()
+	sep := "?"
+	if strings.Contains(endpoint, "?") {
+		sep = "&"
+	}
+	return endpoint + sep + q.Encode()
 }
