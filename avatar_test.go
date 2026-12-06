@@ -8,7 +8,6 @@ import (
 )
 
 func TestGetAvatarImage(t *testing.T) {
-	// Load expected image data
 	expectedData, err := os.ReadFile(filepath.Join("test", "avatar.png"))
 	if err != nil {
 		t.Fatalf("Failed to load test avatar image: %v", err)
@@ -64,7 +63,6 @@ func TestGetAvatarImage(t *testing.T) {
 }
 
 func TestGetAvatarThumbnail(t *testing.T) {
-	// Load expected thumbnail data
 	expectedData, err := os.ReadFile(filepath.Join("test", "avatarThumbnail.png"))
 	if err != nil {
 		t.Fatalf("Failed to load test avatar thumbnail: %v", err)

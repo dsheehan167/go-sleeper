@@ -177,8 +177,8 @@ type Matchup struct {
 type PlayoffMatchup struct {
 	Round     int                 `json:"r,omitempty"`       // The round for this matchup, 1st, 2nd, 3rd round, etc.
 	MatchID   int                 `json:"m,omitempty"`       // The match id of the matchup, unique for all matchups within a bracket.
-	Team1     *int                `json:"t1,omitempty"`      // The roster_id of a team in this matchup OR {w: 1} which means the winner of match id 1.
-	Team2     *int                `json:"t2,omitempty"`      // The roster_id of the other team in this matchup OR {l: 1} which means the loser of match id 1.
+	Team1     *int                `json:"t1,omitempty"`      // The roster_id of a team in this matchup.
+	Team2     *int                `json:"t2,omitempty"`      // The roster_id of the other team in this matchup.
 	Winner    *int                `json:"w,omitempty"`       // The roster_id of the winning team, if the match has been played.
 	Loser     *int                `json:"l,omitempty"`       // The roster_id of the losing team, if the match has been played.
 	Team1From *PlayoffMatchupFrom `json:"t1_from,omitempty"` // Where t1 comes from, either winner or loser of the match id, necessary to show bracket progression.

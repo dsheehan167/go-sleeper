@@ -9,29 +9,13 @@ import (
 	"testing"
 )
 
-// Unit tests live in *_unit_test.go files and are named TestUnit*, so they can
-// be run without the network:
-//
-//	go test -run '^TestUnit' ./...
-//
-// Every unit test client is built by newUnitTestClient, whose transport only
-// talks to a local httptest server and fails any other request.
-
-// headerOriginalHost records the host a request was addressed to before the
-// unit test transport redirected it to the local test server.
 const headerOriginalHost = "X-Original-Host"
 
-// redirectedHosts are hosts the client calls directly, bypassing baseURL
-// (avatars and the hidden endpoints). Requests to them are sent to the test
-// server instead.
 var redirectedHosts = map[string]bool{
 	"api.sleeper.com": true,
 	"sleepercdn.com":  true,
 }
 
-// redirectTransport sends requests for the test server and redirectedHosts to
-// the test server, and refuses everything else so a unit test can never reach
-// the network.
 type redirectTransport struct {
 	target *url.URL
 	next   http.RoundTripper
@@ -54,16 +38,12 @@ func (rt *redirectTransport) RoundTrip(req *http.Request) (*http.Response, error
 	return rt.next.RoundTrip(req)
 }
 
-// newUnitTestClient returns a Client built from config whose baseURL points at
-// a local test server running handler.
 func newUnitTestClient(t *testing.T, config Config, handler http.Handler) *Client {
 	t.Helper()
 
 	return newUnitTestClientForServer(t, config, httptest.NewServer(handler))
 }
 
-// newUnitTestClientForServer returns a Client built from config whose baseURL
-// points at srv. The server is closed when the test ends.
 func newUnitTestClientForServer(t *testing.T, config Config, srv *httptest.Server) *Client {
 	t.Helper()
 
@@ -89,8 +69,6 @@ func newUnitTestClientForServer(t *testing.T, config Config, srv *httptest.Serve
 	return client
 }
 
-// respond returns a handler that checks the request path and writes status
-// and body. An empty wantPath means the client must not make a request.
 func respond(t *testing.T, wantPath string, status int, body string) http.HandlerFunc {
 	t.Helper()
 
@@ -113,9 +91,6 @@ func respond(t *testing.T, wantPath string, status int, body string) http.Handle
 	}
 }
 
-// respondExact is respond that also checks the host the client addressed and
-// the raw query string. An empty wantHost means the request must have gone to
-// baseURL rather than one of the redirectedHosts.
 func respondExact(t *testing.T, wantHost, wantPath, wantQuery string, status int, body string) http.HandlerFunc {
 	t.Helper()
 

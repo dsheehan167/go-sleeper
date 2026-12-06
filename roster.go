@@ -63,21 +63,18 @@ func (rm *RosterMetadata) UnmarshalJSON(data []byte) error {
 	}
 
 	if err := json.Unmarshal(data, aux); err != nil {
-		return fmt.Errorf("unmarshalling roster metadata: %w", err)
+		return fmt.Errorf("unmarshaling roster metadata: %w", err)
 	}
 
-	// Use map[string]any to handle any value type
 	var raw map[string]any
 	if err := json.Unmarshal(data, &raw); err != nil {
-		return fmt.Errorf("unmarshalling raw roster metadata: %w", err)
+		return fmt.Errorf("unmarshaling raw roster metadata: %w", err)
 	}
 
-	// Initialize PlayerNicknames map and populate from p_nick_ fields
 	rm.PlayerNicknames = make(map[string]string)
 	for key, value := range raw {
 		if strings.HasPrefix(key, playerNicknamePrefix) {
 			playerID := strings.TrimPrefix(key, playerNicknamePrefix)
-			// Only add if the value is actually a string
 			if nickname, ok := value.(string); ok {
 				rm.PlayerNicknames[playerID] = nickname
 			}

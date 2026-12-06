@@ -4,44 +4,6 @@ import (
 	"testing"
 )
 
-func TestPlayer_List(t *testing.T) {
-	tt := []struct {
-		testcase   string
-		shouldPass bool
-	}{
-		// {
-		// 	"list players",
-		// 	true,
-		// },
-	}
-
-	for _, tc := range tt {
-		t.Run(tc.testcase, func(t *testing.T) {
-			players, err := testClient.ListNFLPlayers(t.Context())
-			if err != nil {
-				if tc.shouldPass {
-					t.Errorf("unexpected error: %v", err)
-					return
-				}
-				t.Logf("expected error: %v", err)
-				return
-			}
-
-			if !tc.shouldPass {
-				t.Errorf("expected failure but got players: %v", players)
-				return
-			}
-
-			if len(players) == 0 {
-				t.Errorf("expected non-empty player list")
-				return
-			}
-
-			t.Logf("retrieved %d players", len(players))
-		})
-	}
-}
-
 func TestPlayer_ListTrending(t *testing.T) {
 	tt := []struct {
 		testcase     string
@@ -49,7 +11,7 @@ func TestPlayer_ListTrending(t *testing.T) {
 		trendingType TrendingType
 		options      TrendingPlayerOptions
 		shouldPass   bool
-		wantEmpty    bool // Sleeper answers unknown sports and types with an empty list
+		wantEmpty    bool
 	}{
 		{
 			"valid sport and type - nfl - add",
