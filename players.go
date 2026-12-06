@@ -114,6 +114,9 @@ func (c *Client) ListNFLPlayers(ctx context.Context) (map[string]Player, error) 
 // If you wish to embed the official trending list in your app or website, use the following HTML snippet provided by Sleeper:
 //
 // <iframe src="https://sleeper.app/embed/players/nfl/trending/add?lookback_hours=24&limit=25" width="350" height="500" allowtransparency="true" frameborder="0"></iframe>
+//
+// When no players are trending in the lookback window, it returns an empty
+// result, not an error.
 func (c *Client) ListTrendingPlayers(ctx context.Context, sport Sport, trendingType TrendingType, options TrendingPlayerOptions) ([]*Player, error) {
 	var errs []string
 	if sport == "" {
@@ -141,16 +144,7 @@ func (c *Client) ListTrendingPlayers(ctx context.Context, sport Sport, trendingT
 		endpoint = addQueryParams(endpoint, queryParms)
 	}
 
-	players, err := getAndDecode[[]*Player](ctx, c, endpoint)
-	if err != nil {
-		return nil, err
-	}
-
-	if len(players) == 0 {
-		return nil, errors.New("trending players not found")
-	}
-
-	return players, nil
+	return getAndDecode[[]*Player](ctx, c, endpoint)
 }
 
 func (o *TrendingPlayerOptions) validate() error {
