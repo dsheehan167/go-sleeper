@@ -201,7 +201,7 @@ func (c *Client) GetLeague(ctx context.Context, leagueID string) (*League, error
 
 	endpoint := c.buildEndpoint(endpointLeague, leagueID)
 
-	return getJSON[*League](ctx, c, endpoint)
+	return getAndDecode[*League](ctx, c, endpoint)
 }
 
 // GetLeagueRosters retrieves all rosters for a given league ID.
@@ -213,7 +213,7 @@ func (c *Client) GetLeagueRosters(ctx context.Context, leagueID string) ([]*Rost
 
 	endpoint := c.buildEndpoint(endpointLeagueRosters, leagueID)
 
-	return getJSON[[]*Roster](ctx, c, endpoint)
+	return getAndDecode[[]*Roster](ctx, c, endpoint)
 }
 
 // GetLeagueUsers retrieves all users for a given league ID.
@@ -225,7 +225,7 @@ func (c *Client) GetLeagueUsers(ctx context.Context, leagueID string) ([]*User, 
 
 	endpoint := c.buildEndpoint(endpointLeagueUsers, leagueID)
 
-	return getJSON[[]*User](ctx, c, endpoint)
+	return getAndDecode[[]*User](ctx, c, endpoint)
 }
 
 // GetLeagueMatchups retrieves all matchups for a given league ID and week.
@@ -244,7 +244,7 @@ func (c *Client) GetLeagueMatchups(ctx context.Context, leagueID string, week in
 
 	endpoint := c.buildEndpoint(endpointLeagueMatchups, leagueID, week)
 
-	return getJSON[[]*Matchup](ctx, c, endpoint)
+	return getAndDecode[[]*Matchup](ctx, c, endpoint)
 }
 
 // GetTransactions retrieves all transactions for a given league ID and week.
@@ -263,7 +263,7 @@ func (c *Client) GetTransactions(ctx context.Context, leagueID string, week int)
 
 	endpoint := c.buildEndpoint(endpointLeagueTransactions, leagueID, week)
 
-	return getJSON[[]*Transaction](ctx, c, endpoint)
+	return getAndDecode[[]*Transaction](ctx, c, endpoint)
 }
 
 // GetLeagueTradedPicks retrieves all traded draft picks for a given league ID.
@@ -275,7 +275,7 @@ func (c *Client) GetLeagueTradedPicks(ctx context.Context, leagueID string) ([]*
 
 	endpoint := c.buildEndpoint(endpointLeagueTradedPicks, leagueID)
 
-	return getJSON[[]*TradedDraftPick](ctx, c, endpoint)
+	return getAndDecode[[]*TradedDraftPick](ctx, c, endpoint)
 }
 
 // GetLeagueWinnersBracket retrieves the winners bracket for a given league ID.
@@ -287,7 +287,7 @@ func (c *Client) GetLeagueWinnersBracket(ctx context.Context, leagueID string) (
 
 	endpoint := c.buildEndpoint(endpointLeagueWinnersBracket, leagueID)
 
-	return getJSON[[]*PlayoffMatchup](ctx, c, endpoint)
+	return getAndDecode[[]*PlayoffMatchup](ctx, c, endpoint)
 }
 
 // GetLeagueLosersBracket retrieves the losers bracket for a given league ID.
@@ -299,5 +299,5 @@ func (c *Client) GetLeagueLosersBracket(ctx context.Context, leagueID string) ([
 
 	endpoint := c.buildEndpoint(endpointLeagueLosersBracket, leagueID)
 
-	return getJSON[[]*PlayoffMatchup](ctx, c, endpoint)
+	return getAndDecode[[]*PlayoffMatchup](ctx, c, endpoint)
 }
