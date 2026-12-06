@@ -2,9 +2,7 @@ package sleeper
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
-	"fmt"
 	"strings"
 )
 
@@ -203,17 +201,7 @@ func (c *Client) GetLeague(ctx context.Context, leagueID string) (*League, error
 
 	endpoint := c.buildEndpoint(endpointLeague, leagueID)
 
-	var league *League
-	by, err := c.getRequest(ctx, endpoint)
-	if err != nil {
-		return nil, fmt.Errorf("getting league: %w", err)
-	}
-
-	if err := json.Unmarshal(by, &league); err != nil {
-		return nil, fmt.Errorf("unmarshaling league: %w", err)
-	}
-
-	return league, nil
+	return getJSON[*League](ctx, c, endpoint, "league")
 }
 
 // GetLeagueRosters retrieves all rosters for a given league ID.
@@ -225,17 +213,7 @@ func (c *Client) GetLeagueRosters(ctx context.Context, leagueID string) ([]*Rost
 
 	endpoint := c.buildEndpoint(endpointLeagueRosters, leagueID)
 
-	var rosters []*Roster
-	by, err := c.getRequest(ctx, endpoint)
-	if err != nil {
-		return nil, fmt.Errorf("getting league rosters: %w", err)
-	}
-
-	if err := json.Unmarshal(by, &rosters); err != nil {
-		return nil, fmt.Errorf("unmarshaling league rosters: %w", err)
-	}
-
-	return rosters, nil
+	return getJSON[[]*Roster](ctx, c, endpoint, "league rosters")
 }
 
 // GetLeagueUsers retrieves all users for a given league ID.
@@ -247,17 +225,7 @@ func (c *Client) GetLeagueUsers(ctx context.Context, leagueID string) ([]*User, 
 
 	endpoint := c.buildEndpoint(endpointLeagueUsers, leagueID)
 
-	var users []*User
-	by, err := c.getRequest(ctx, endpoint)
-	if err != nil {
-		return nil, fmt.Errorf("getting league users: %w", err)
-	}
-
-	if err := json.Unmarshal(by, &users); err != nil {
-		return nil, fmt.Errorf("unmarshaling league users: %w", err)
-	}
-
-	return users, nil
+	return getJSON[[]*User](ctx, c, endpoint, "league users")
 }
 
 // GetLeagueMatchups retrieves all matchups for a given league ID and week.
@@ -276,17 +244,7 @@ func (c *Client) GetLeagueMatchups(ctx context.Context, leagueID string, week in
 
 	endpoint := c.buildEndpoint(endpointLeagueMatchups, leagueID, week)
 
-	var matchups []*Matchup
-	by, err := c.getRequest(ctx, endpoint)
-	if err != nil {
-		return nil, fmt.Errorf("getting league matchups: %w", err)
-	}
-
-	if err := json.Unmarshal(by, &matchups); err != nil {
-		return nil, fmt.Errorf("unmarshaling league matchups: %w", err)
-	}
-
-	return matchups, nil
+	return getJSON[[]*Matchup](ctx, c, endpoint, "league matchups")
 }
 
 // GetTransactions retrieves all transactions for a given league ID and week.
@@ -305,17 +263,7 @@ func (c *Client) GetTransactions(ctx context.Context, leagueID string, week int)
 
 	endpoint := c.buildEndpoint(endpointLeagueTransactions, leagueID, week)
 
-	var transactions []*Transaction
-	by, err := c.getRequest(ctx, endpoint)
-	if err != nil {
-		return nil, fmt.Errorf("getting league transactions: %w", err)
-	}
-
-	if err := json.Unmarshal(by, &transactions); err != nil {
-		return nil, fmt.Errorf("unmarshaling league transactions: %w", err)
-	}
-
-	return transactions, nil
+	return getJSON[[]*Transaction](ctx, c, endpoint, "league transactions")
 }
 
 // GetLeagueTradedPicks retrieves all traded draft picks for a given league ID.
@@ -327,17 +275,7 @@ func (c *Client) GetLeagueTradedPicks(ctx context.Context, leagueID string) ([]*
 
 	endpoint := c.buildEndpoint(endpointLeagueTradedPicks, leagueID)
 
-	var picks []*TradedDraftPick
-	data, err := c.getRequest(ctx, endpoint)
-	if err != nil {
-		return nil, fmt.Errorf("getting traded picks: %w", err)
-	}
-
-	if err := json.Unmarshal(data, &picks); err != nil {
-		return nil, fmt.Errorf("unmarshaling traded picks: %w", err)
-	}
-
-	return picks, nil
+	return getJSON[[]*TradedDraftPick](ctx, c, endpoint, "traded picks")
 }
 
 // GetLeagueWinnersBracket retrieves the winners bracket for a given league ID.
@@ -349,17 +287,7 @@ func (c *Client) GetLeagueWinnersBracket(ctx context.Context, leagueID string) (
 
 	endpoint := c.buildEndpoint(endpointLeagueWinnersBracket, leagueID)
 
-	var matchups []*PlayoffMatchup
-	data, err := c.getRequest(ctx, endpoint)
-	if err != nil {
-		return nil, fmt.Errorf("getting winners bracket: %w", err)
-	}
-
-	if err := json.Unmarshal(data, &matchups); err != nil {
-		return nil, fmt.Errorf("unmarshaling winners bracket: %w", err)
-	}
-
-	return matchups, nil
+	return getJSON[[]*PlayoffMatchup](ctx, c, endpoint, "winners bracket")
 }
 
 // GetLeagueLosersBracket retrieves the losers bracket for a given league ID.
@@ -371,15 +299,5 @@ func (c *Client) GetLeagueLosersBracket(ctx context.Context, leagueID string) ([
 
 	endpoint := c.buildEndpoint(endpointLeagueLosersBracket, leagueID)
 
-	var matchups []*PlayoffMatchup
-	data, err := c.getRequest(ctx, endpoint)
-	if err != nil {
-		return nil, fmt.Errorf("getting losers bracket: %w", err)
-	}
-
-	if err := json.Unmarshal(data, &matchups); err != nil {
-		return nil, fmt.Errorf("unmarshaling losers bracket: %w", err)
-	}
-
-	return matchups, nil
+	return getJSON[[]*PlayoffMatchup](ctx, c, endpoint, "losers bracket")
 }

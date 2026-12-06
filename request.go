@@ -2,6 +2,7 @@ package sleeper
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
@@ -53,4 +54,22 @@ func (c *Client) getRequest(ctx context.Context, endpoint string) ([]byte, error
 		StatusCode: res.StatusCode,
 		Message:    http.StatusText(res.StatusCode),
 	}
+}
+
+// getJSON sends a GET request to endpoint and decodes the JSON response into a
+// T. what names the resource in error messages, e.g. "getting league: ..." or
+// "unmarshaling league: ...". It is a function rather than a method because Go
+// methods cannot have type parameters.
+func getJSON[T any](ctx context.Context, c *Client, endpoint, what string) (T, error) {
+	var v T
+	by, err := c.getRequest(ctx, endpoint)
+	if err != nil {
+		return v, fmt.Errorf("getting %s: %w", what, err)
+	}
+
+	if err := json.Unmarshal(by, &v); err != nil {
+		return v, fmt.Errorf("unmarshaling %s: %w", what, err)
+	}
+
+	return v, nil
 }
