@@ -3,6 +3,7 @@ package sleeper
 import (
 	"context"
 	"errors"
+	"fmt"
 	"strings"
 )
 
@@ -18,7 +19,7 @@ func (c *Client) GetAvatarImage(ctx context.Context, avatarID string) ([]byte, e
 		return nil, errors.New("avatarID is required")
 	}
 
-	endpoint := buildURL(avatarBaseURL, "/%s", avatarID)
+	endpoint := fmt.Sprintf("%s/%s", avatarBaseURL, pathSegment(avatarID))
 	return c.getRequest(ctx, endpoint)
 }
 
@@ -29,6 +30,6 @@ func (c *Client) GetAvatarThumbnail(ctx context.Context, avatarID string) ([]byt
 		return nil, errors.New("avatarID is required")
 	}
 
-	endpoint := buildURL(avatarThumbnailURL, "/%s", avatarID)
+	endpoint := fmt.Sprintf("%s/%s", avatarThumbnailURL, pathSegment(avatarID))
 	return c.getRequest(ctx, endpoint)
 }

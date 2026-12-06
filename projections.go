@@ -225,7 +225,7 @@ func (c *Client) ListProjections(ctx context.Context, sport Sport, season string
 	for _, position := range options.Positions {
 		query.Add(queryParamPosition, position)
 	}
-	endpoint := buildURL(endpointHiddenBaseURL, endpointProjections, string(sport), season) + "?" + query.Encode()
+	endpoint := endpointHiddenBaseURL + fmt.Sprintf(endpointProjections, pathSegment(string(sport)), pathSegment(season)) + "?" + query.Encode()
 
 	var projections []PlayerProjection
 	by, err := c.getRequest(ctx, endpoint)

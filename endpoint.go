@@ -50,20 +50,17 @@ const (
 	queryParamPosition      = "position[]"
 )
 
-func (c *Client) buildEndpoint(template string, segments ...string) string {
-	return buildURL(c.baseURL, template, segments...)
-}
-
-// buildURL fills each %s in template with the matching segment, escaped as a
-// single path segment, and appends the result to base. Escaping keeps a
-// caller-supplied ID from adding segments, a query or a fragment, or from
-// stepping to another endpoint with dot segments.
-func buildURL(base, template string, segments ...string) string {
-	escaped := make([]any, len(segments))
-	for i, s := range segments {
-		escaped[i] = pathSegment(s)
+// buildEndpoint fills template with args and appends the result to the
+// client's base URL. Each arg is formatted with fmt.Sprint and escaped as a
+// single path segment, so a caller-supplied ID cannot add segments, a query
+// or a fragment, or step to another endpoint with dot segments. Templates
+// must use %s, because every arg is a string once escaped.
+func (c *Client) buildEndpoint(template string, args ...any) string {
+	escaped := make([]any, len(args))
+	for i, arg := range args {
+		escaped[i] = pathSegment(fmt.Sprint(arg))
 	}
-	return base + fmt.Sprintf(template, escaped...)
+	return c.baseURL + fmt.Sprintf(template, escaped...)
 }
 
 // pathSegment escapes s for use as exactly one URL path segment. url.PathEscape
