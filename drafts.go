@@ -145,6 +145,9 @@ func (c *Client) GetUserDrafts(ctx context.Context, userID string, sport Sport, 
 }
 
 // GetLeagueDrafts retrieves all drafts for a given league from the Sleeper API.
+// A league with no drafts returns an empty result, not an error. Sleeper also
+// answers an unknown league ID with an empty list, so the two cannot be told
+// apart here; use GetLeague to check that a league exists.
 // See: https://docs.sleeper.com/#get-league-drafts
 func (c *Client) GetLeagueDrafts(ctx context.Context, leagueID string) ([]*Draft, error) {
 	leagueID = strings.TrimSpace(leagueID)
@@ -154,16 +157,7 @@ func (c *Client) GetLeagueDrafts(ctx context.Context, leagueID string) ([]*Draft
 
 	endpoint := c.buildEndpoint(endpointLeagueDrafts, leagueID)
 
-	drafts, err := getAndDecode[[]*Draft](ctx, c, endpoint)
-	if err != nil {
-		return nil, err
-	}
-
-	if len(drafts) == 0 {
-		return nil, errors.New("no drafts found for league")
-	}
-
-	return drafts, nil
+	return getAndDecode[[]*Draft](ctx, c, endpoint)
 }
 
 // GetDraftTradedPicks retrieves all traded picks for a given draft from the Sleeper API.
