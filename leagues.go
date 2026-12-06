@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"strconv"
 	"strings"
 )
 
@@ -274,7 +275,7 @@ func (c *Client) GetLeagueMatchups(ctx context.Context, leagueID string, week in
 		return nil, errors.New(strings.Join(errs, "\n"))
 	}
 
-	endpoint := c.buildEndpoint(endpointLeagueMatchups, leagueID, week)
+	endpoint := c.buildEndpoint(endpointLeagueMatchups, leagueID, strconv.Itoa(week))
 
 	var matchups []*Matchup
 	by, err := c.getRequest(ctx, endpoint)
@@ -303,7 +304,7 @@ func (c *Client) GetTransactions(ctx context.Context, leagueID string, week int)
 		return nil, errors.New(strings.Join(errs, "\n"))
 	}
 
-	endpoint := c.buildEndpoint(endpointLeagueTransactions, leagueID, week)
+	endpoint := c.buildEndpoint(endpointLeagueTransactions, leagueID, strconv.Itoa(week))
 
 	var transactions []*Transaction
 	by, err := c.getRequest(ctx, endpoint)
