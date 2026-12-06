@@ -60,3 +60,15 @@ func TestClientNew(t *testing.T) {
 		})
 	}
 }
+
+func TestClientNew_FractionalRateLimit(t *testing.T) {
+	for _, rps := range []float64{0.5, 2.5, 15} {
+		client, err := NewClient(context.Background(), Config{RateLimitRPS: rps})
+		if err != nil {
+			t.Fatalf("RateLimitRPS %v: unexpected error: %v", rps, err)
+		}
+		if got := float64(client.rateLimiter.Limit()); got != rps {
+			t.Errorf("RateLimitRPS %v: limiter allows %v requests/sec", rps, got)
+		}
+	}
+}

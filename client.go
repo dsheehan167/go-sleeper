@@ -52,8 +52,7 @@ func NewClient(ctx context.Context, config Config) (*Client, error) {
 		Timeout: config.Timeout,
 	}
 
-	limit := rate.Every(time.Second / time.Duration(config.RateLimitRPS))
-	rateLimiter := rate.NewLimiter(limit, config.RateLimitBurst)
+	rateLimiter := rate.NewLimiter(rate.Limit(config.RateLimitRPS), config.RateLimitBurst)
 
 	return &Client{
 		client:      client,
