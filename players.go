@@ -135,7 +135,7 @@ func (c *Client) ListTrendingPlayers(ctx context.Context, sport Sport, trendingT
 		return nil, fmt.Errorf("invalid request: %s", strings.Join(errs, "\n"))
 	}
 
-	endpoint := c.buildEndpoint(endpointTrendingPlayers, string(sport), string(trendingType))
+	endpoint := c.buildEndpoint(endpointTrendingPlayers, sport, trendingType)
 	queryParms := make(map[string]string)
 	if options.LookbackHours != 0 {
 		queryParms[queryParamLookbackHours] = strconv.Itoa(options.LookbackHours)
