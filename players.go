@@ -2,6 +2,7 @@ package sleeper
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"strconv"
@@ -86,7 +87,7 @@ type TrendingPlayerOptions struct {
 }
 
 // ListNFLPlayers retrieves the full map of NFL players from the Sleeper API.
-// This endpoint returns a large payload (~5MB) and should only be called once per day
+// This endpoint returns a large payload (~15 MB) and should only be called once per day
 // to update your local cache of player IDs and metadata. The response maps player IDs
 // (e.g., "1042", "2403", "CAR") to player information, which is necessary for resolving
 // player references in rosters and draft picks. Do not call this endpoint on every lookup;
@@ -94,13 +95,39 @@ type TrendingPlayerOptions struct {
 func (c *Client) ListNFLPlayers(ctx context.Context) (map[string]Player, error) {
 	endpoint := c.buildEndpoint(endpointNFLPlayers)
 
-	players, err := getAndDecode[map[string]Player](ctx, c, endpoint)
+	res, err := c.send(ctx, endpoint)
 	if err != nil {
 		return nil, err
 	}
+	defer res.Body.Close()
 
-	if players == nil {
+	dec := json.NewDecoder(res.Body)
+	tok, err := dec.Token()
+	if err != nil {
+		return nil, fmt.Errorf("unmarshaling response: %w", err)
+	}
+	if tok == nil {
 		return nil, errors.New("players not found")
+	}
+	if tok != json.Delim('{') {
+		return nil, fmt.Errorf("unmarshaling response: expected object, got %v", tok)
+	}
+
+	players := make(map[string]Player)
+	for dec.More() {
+		keyTok, err := dec.Token()
+		if err != nil {
+			return nil, fmt.Errorf("unmarshaling response: %w", err)
+		}
+		var p Player
+		if err := dec.Decode(&p); err != nil {
+			return nil, fmt.Errorf("unmarshaling response: %w", err)
+		}
+		players[keyTok.(string)] = p
+	}
+
+	if _, err := dec.Token(); err != nil {
+		return nil, fmt.Errorf("unmarshaling response: %w", err)
 	}
 
 	return players, nil
