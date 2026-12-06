@@ -19,7 +19,7 @@ func (c *Client) GetAvatarImage(ctx context.Context, avatarID string) ([]byte, e
 		return nil, errors.New("avatarID is required")
 	}
 
-	endpoint := fmt.Sprintf("%s/%s", avatarBaseURL, avatarID)
+	endpoint := fmt.Sprintf("%s/%s", avatarBaseURL, pathSegment(avatarID))
 	return c.getRequest(ctx, endpoint)
 }
 
@@ -30,6 +30,6 @@ func (c *Client) GetAvatarThumbnail(ctx context.Context, avatarID string) ([]byt
 		return nil, errors.New("avatarID is required")
 	}
 
-	endpoint := fmt.Sprintf("%s/%s", avatarThumbnailURL, avatarID)
+	endpoint := fmt.Sprintf("%s/%s", avatarThumbnailURL, pathSegment(avatarID))
 	return c.getRequest(ctx, endpoint)
 }
