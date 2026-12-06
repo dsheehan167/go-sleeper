@@ -129,7 +129,7 @@ func TestUnitClient_GetRequest(t *testing.T) {
 		t.Run(tc.testcase, func(t *testing.T) {
 			client := newUnitTestClient(t, Config{}, tc.handler)
 
-			by, err := client.getRequest(t.Context(), client.baseURL+"/test")
+			by, err := client.getBody(t.Context(), client.baseURL+"/test")
 			if err != nil {
 				if tc.shouldPass {
 					t.Errorf("unexpected error: %v", err)
@@ -207,7 +207,7 @@ func TestUnitClient_GetRequestSetup(t *testing.T) {
 		t.Run(tc.testcase, func(t *testing.T) {
 			client, endpoint := tc.setup(t)
 
-			by, err := client.getRequest(t.Context(), endpoint)
+			by, err := client.getBody(t.Context(), endpoint)
 			if err != nil {
 				if tc.shouldPass {
 					t.Errorf("unexpected error: %v", err)
@@ -313,7 +313,7 @@ func TestUnitClient_GetRequestCancellation(t *testing.T) {
 			defer cancel()
 
 			start := time.Now()
-			_, err := client.getRequest(ctx, client.baseURL+"/slow")
+			_, err := client.getBody(ctx, client.baseURL+"/slow")
 			elapsed := time.Since(start)
 
 			if got := requests.Load(); got != tc.wantRequests {
@@ -406,7 +406,7 @@ func TestUnitClient_RateLimit(t *testing.T) {
 				if i == tc.requests-1 && tc.lastTimeout > 0 {
 					ctx, cancel = context.WithTimeout(t.Context(), tc.lastTimeout)
 				}
-				_, err = client.getRequest(ctx, client.baseURL+"/limited")
+				_, err = client.getBody(ctx, client.baseURL+"/limited")
 				cancel()
 				if err != nil {
 					break

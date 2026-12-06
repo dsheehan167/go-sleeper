@@ -19,7 +19,10 @@ func (e *APIError) Error() string {
 	return fmt.Sprintf("API error: %d %s", e.StatusCode, e.Message)
 }
 
-func (c *Client) getRequest(ctx context.Context, endpoint string) ([]byte, error) {
+// getBody sends a GET request to endpoint, after waiting on the rate limiter,
+// and returns the raw response body. A non-2xx status is returned as an
+// *APIError. Use getAndDecode for JSON endpoints.
+func (c *Client) getBody(ctx context.Context, endpoint string) ([]byte, error) {
 	if c.client == nil {
 		return nil, errors.New("http client is not initialised")
 	}
@@ -57,11 +60,11 @@ func (c *Client) getRequest(ctx context.Context, endpoint string) ([]byte, error
 }
 
 // getAndDecode sends a GET request to endpoint and decodes the JSON response
-// into a T. Request errors are returned as getRequest reports them. It is a
+// into a T. Request errors are returned as getBody reports them. It is a
 // function rather than a method because Go methods cannot have type parameters.
 func getAndDecode[T any](ctx context.Context, c *Client, endpoint string) (T, error) {
 	var v T
-	by, err := c.getRequest(ctx, endpoint)
+	by, err := c.getBody(ctx, endpoint)
 	if err != nil {
 		return v, err
 	}
