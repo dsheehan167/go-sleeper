@@ -19,7 +19,7 @@ func (e *APIError) Error() string {
 	return fmt.Sprintf("API error: %d %s", e.StatusCode, e.Message)
 }
 
-func (c *Client) getBody(ctx context.Context, endpoint string) ([]byte, error) {
+func (c *Client) send(ctx context.Context, endpoint string) (*http.Response, error) {
 	if c.client == nil {
 		return nil, errors.New("http client is not initialized")
 	}
@@ -37,6 +37,23 @@ func (c *Client) getBody(ctx context.Context, endpoint string) ([]byte, error) {
 	if err != nil {
 		return nil, fmt.Errorf("completing request: %w", err)
 	}
+
+	if res.StatusCode < http.StatusOK || res.StatusCode >= http.StatusMultipleChoices {
+		_ = res.Body.Close()
+		return nil, &APIError{
+			StatusCode: res.StatusCode,
+			Message:    http.StatusText(res.StatusCode),
+		}
+	}
+
+	return res, nil
+}
+
+func (c *Client) getBody(ctx context.Context, endpoint string) ([]byte, error) {
+	res, err := c.send(ctx, endpoint)
+	if err != nil {
+		return nil, err
+	}
 	defer res.Body.Close()
 
 	b, err := io.ReadAll(res.Body)
@@ -44,24 +61,18 @@ func (c *Client) getBody(ctx context.Context, endpoint string) ([]byte, error) {
 		return nil, fmt.Errorf("reading response: %w", err)
 	}
 
-	if res.StatusCode >= http.StatusOK && res.StatusCode < http.StatusMultipleChoices {
-		return b, nil
-	}
-
-	return nil, &APIError{
-		StatusCode: res.StatusCode,
-		Message:    http.StatusText(res.StatusCode),
-	}
+	return b, nil
 }
 
 func getAndDecode[T any](ctx context.Context, c *Client, endpoint string) (T, error) {
 	var v T
-	by, err := c.getBody(ctx, endpoint)
+	res, err := c.send(ctx, endpoint)
 	if err != nil {
 		return v, err
 	}
+	defer res.Body.Close()
 
-	if err := json.Unmarshal(by, &v); err != nil {
+	if err := json.NewDecoder(res.Body).Decode(&v); err != nil {
 		return v, fmt.Errorf("unmarshaling response: %w", err)
 	}
 

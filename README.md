@@ -76,7 +76,7 @@ Supported sports: `SportNFL`, `SportNBA`, `SportMLB`, `SportNHL`.
 
 ## NFL Players
 
-`ListNFLPlayers` returns the full player map (~5 MB). Sleeper recommends calling this **at most once per day** and caching the result on your own server rather than fetching it per-request.
+`ListNFLPlayers` returns the full player map (~15 MB). Sleeper recommends calling this **at most once per day** and caching the result on your own server rather than fetching it per-request.
 
 ## Trending Players Widget
 
