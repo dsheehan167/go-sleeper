@@ -228,8 +228,8 @@ func TestUnitPlayer_ListTrending(t *testing.T) {
 			http.StatusOK,
 			`[]`,
 			0,
-			"trending players not found",
-			false,
+			"",
+			true,
 		},
 	}
 
