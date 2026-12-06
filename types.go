@@ -12,14 +12,12 @@ type FlexibleString string
 
 // UnmarshalJSON implements json.Unmarshaler, accepting a JSON string or integer.
 func (f *FlexibleString) UnmarshalJSON(data []byte) error {
-	// Try string first
 	var s string
 	if err := json.Unmarshal(data, &s); err == nil {
 		*f = FlexibleString(s)
 		return nil
 	}
 
-	// Try int
 	var i int
 	if err := json.Unmarshal(data, &i); err == nil {
 		*f = FlexibleString(strconv.Itoa(i))

@@ -43,7 +43,8 @@ func (c *Client) GetUser(ctx context.Context, identity string) (*User, error) {
 	return user, nil
 }
 
-// GetUserLeagues retrieves all leagues for a user is a member of for a given user id (must be the user_id, cannot be the username), sport, and season (season should be the year, e.g. 2025).
+// GetUserLeagues retrieves the leagues a user belongs to for a sport and season.
+// userID must be a user_id, not a username, and season is a year such as "2025".
 func (c *Client) GetUserLeagues(ctx context.Context, userID string, sport Sport, season string) ([]*League, error) {
 	var errs []string
 	userID = strings.TrimSpace(userID)

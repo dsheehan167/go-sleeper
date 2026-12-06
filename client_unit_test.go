@@ -108,7 +108,7 @@ func TestUnitConfig_SetDefaults(t *testing.T) {
 			Config{},
 			Config{
 				APIVersion:     APIVersion1,
-				Timeout:        defaultTimeout * time.Second,
+				Timeout:        defaultTimeout,
 				RateLimitRPS:   defaultRateLimitRPS,
 				RateLimitBurst: defaultBurst,
 			},
@@ -167,7 +167,7 @@ func TestUnitClient_New(t *testing.T) {
 			"default config",
 			Config{},
 			endpointBaseURL + "/v1",
-			defaultTimeout * time.Second,
+			defaultTimeout,
 			rate.Limit(defaultRateLimitRPS),
 			defaultBurst,
 			true,
@@ -187,21 +187,19 @@ func TestUnitClient_New(t *testing.T) {
 			true,
 		},
 		{
-			// Used to panic: time.Duration(0.5) truncated to 0, then time.Second/0.
 			"fractional rps below one",
 			Config{RateLimitRPS: 0.5},
 			endpointBaseURL + "/v1",
-			defaultTimeout * time.Second,
+			defaultTimeout,
 			rate.Limit(0.5),
 			defaultBurst,
 			true,
 		},
 		{
-			// Used to round the interval to zero, which made the limit Inf (no limiting).
 			"very high rps stays finite",
 			Config{RateLimitRPS: 2e9},
 			endpointBaseURL + "/v1",
-			defaultTimeout * time.Second,
+			defaultTimeout,
 			rate.Limit(2e9),
 			defaultBurst,
 			true,

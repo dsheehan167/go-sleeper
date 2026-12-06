@@ -37,8 +37,6 @@ jobs:
         with:
           version: v2.15.0
 
-      # Unit tests are named TestUnit* (in *_unit_test.go files) and only talk
-      # to local httptest servers, so they need no network access.
       - name: Test
         run: go test -v -race -count=1 -timeout 60s -run '^TestUnit' -coverprofile=coverage.out ./...
 
@@ -67,6 +65,5 @@ jobs:
       - name: Vet
         run: go vet ./...
 
-      # Integration tests call the live Sleeper API.
       - name: Test
         run: go test -v -race -count=1 -timeout 60s -skip '^TestUnit' ./...
