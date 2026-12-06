@@ -95,7 +95,7 @@ type TrendingPlayerOptions struct {
 func (c *Client) ListNFLPlayers(ctx context.Context) (map[string]Player, error) {
 	endpoint := c.buildEndpoint(endpointNFLPlayers)
 
-	players, err := getJSON[map[string]Player](ctx, c, endpoint, "players")
+	players, err := getJSON[map[string]Player](ctx, c, endpoint)
 	if err != nil {
 		return nil, err
 	}
@@ -141,7 +141,7 @@ func (c *Client) ListTrendingPlayers(ctx context.Context, sport Sport, trendingT
 		endpoint = addQueryParams(endpoint, queryParms)
 	}
 
-	players, err := getJSON[[]*Player](ctx, c, endpoint, "trending players")
+	players, err := getJSON[[]*Player](ctx, c, endpoint)
 	if err != nil {
 		return nil, err
 	}

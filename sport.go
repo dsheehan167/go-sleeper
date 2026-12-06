@@ -38,7 +38,7 @@ func (c *Client) GetSportState(ctx context.Context, sport Sport) (*SportState, e
 
 	endpoint := c.buildEndpoint(endpointSportState, string(sport))
 
-	state, err := getJSON[*SportState](ctx, c, endpoint, "sport state")
+	state, err := getJSON[*SportState](ctx, c, endpoint)
 	if err != nil {
 		return nil, err
 	}

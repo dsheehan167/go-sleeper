@@ -226,7 +226,7 @@ func (c *Client) ListProjections(ctx context.Context, sport Sport, season string
 	}
 	endpoint := endpointHiddenBaseURL + fmt.Sprintf(endpointProjections, pathSegment(string(sport)), pathSegment(season)) + "?" + query.Encode()
 
-	projections, err := getJSON[[]PlayerProjection](ctx, c, endpoint, "projections")
+	projections, err := getJSON[[]PlayerProjection](ctx, c, endpoint)
 	if err != nil {
 		return nil, err
 	}

@@ -117,7 +117,7 @@ func (c *Client) GetDraft(ctx context.Context, draftID string) (*Draft, error) {
 
 	endpoint := c.buildEndpoint(endpointDraft, draftID)
 
-	return getJSON[*Draft](ctx, c, endpoint, "draft")
+	return getJSON[*Draft](ctx, c, endpoint)
 }
 
 // GetUserDrafts retrieves all drafts for a given user, sport, and season from the Sleeper API.
@@ -141,7 +141,7 @@ func (c *Client) GetUserDrafts(ctx context.Context, userID string, sport Sport, 
 
 	endpoint := c.buildEndpoint(endpointUserDrafts, userID, sport, season)
 
-	return getJSON[[]*Draft](ctx, c, endpoint, "drafts for user")
+	return getJSON[[]*Draft](ctx, c, endpoint)
 }
 
 // GetLeagueDrafts retrieves all drafts for a given league from the Sleeper API.
@@ -154,7 +154,7 @@ func (c *Client) GetLeagueDrafts(ctx context.Context, leagueID string) ([]*Draft
 
 	endpoint := c.buildEndpoint(endpointLeagueDrafts, leagueID)
 
-	drafts, err := getJSON[[]*Draft](ctx, c, endpoint, "drafts for league")
+	drafts, err := getJSON[[]*Draft](ctx, c, endpoint)
 	if err != nil {
 		return nil, err
 	}
@@ -176,7 +176,7 @@ func (c *Client) GetDraftTradedPicks(ctx context.Context, draftID string) ([]*Tr
 
 	endpoint := c.buildEndpoint(endpointDraftTradedPicks, draftID)
 
-	return getJSON[[]*TradedDraftPick](ctx, c, endpoint, "traded picks for draft")
+	return getJSON[[]*TradedDraftPick](ctx, c, endpoint)
 }
 
 // GetDraftPicks retrieves all picks for a given draft from the Sleeper API.
@@ -189,5 +189,5 @@ func (c *Client) GetDraftPicks(ctx context.Context, draftID string) ([]*DraftPic
 
 	endpoint := c.buildEndpoint(endpointDraftPicks, draftID)
 
-	return getJSON[[]*DraftPick](ctx, c, endpoint, "picks for draft")
+	return getJSON[[]*DraftPick](ctx, c, endpoint)
 }
