@@ -77,6 +77,16 @@ func TestUnitLeague_Get(t *testing.T) {
 			"unmarshaling response",
 			false,
 		},
+		{
+			"null body",
+			"289646328504385536",
+			"/v1/league/289646328504385536",
+			http.StatusOK,
+			`null`,
+			"",
+			"league not found",
+			false,
+		},
 	}
 
 	for _, tc := range tt {

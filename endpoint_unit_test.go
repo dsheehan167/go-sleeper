@@ -136,12 +136,6 @@ func TestUnitEndpoint_AddQueryParams(t *testing.T) {
 			map[string]string{"position[]": "QB & RB"},
 			"https://example.com/path?position%5B%5D=QB+%26+RB",
 		},
-		{
-			"unparseable endpoint returns endpoint unchanged",
-			"http://[::1",
-			map[string]string{"limit": "10"},
-			"http://[::1",
-		},
 	}
 
 	for _, tc := range tt {

@@ -201,7 +201,16 @@ func (c *Client) GetLeague(ctx context.Context, leagueID string) (*League, error
 
 	endpoint := c.buildEndpoint(endpointLeague, leagueID)
 
-	return getAndDecode[*League](ctx, c, endpoint)
+	league, err := getAndDecode[*League](ctx, c, endpoint)
+	if err != nil {
+		return nil, err
+	}
+
+	if league == nil {
+		return nil, errors.New("league not found")
+	}
+
+	return league, nil
 }
 
 // GetLeagueRosters retrieves all rosters for a given league ID.
