@@ -1,17 +1,20 @@
 package sleeper
 
-type transactionType string
+// TransactionType is the kind of a league transaction, as reported in
+// Transaction.Type. Transaction.Type holds whatever value Sleeper sends, so it
+// may contain a type not listed in the constants below.
+type TransactionType string
 
 // Transaction types reported in Transaction.Type.
 const (
-	TransactionTypeTrade     transactionType = "trade"
-	TransactionTypeWaiver    transactionType = "waiver"
-	TransactionTypeFreeAgent transactionType = "free_agent"
+	TransactionTypeTrade     TransactionType = "trade"
+	TransactionTypeWaiver    TransactionType = "waiver"
+	TransactionTypeFreeAgent TransactionType = "free_agent"
 )
 
 // Transaction represents a transaction in a league
 type Transaction struct {
-	Type          transactionType      `json:"type,omitempty"`
+	Type          TransactionType      `json:"type,omitempty"`
 	TransactionID string               `json:"transaction_id,omitempty"`
 	StatusUpdated int64                `json:"status_updated,omitempty"`
 	Status        string               `json:"status,omitempty"`
