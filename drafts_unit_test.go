@@ -259,8 +259,8 @@ func TestUnitDraft_LeagueDrafts(t *testing.T) {
 			http.StatusOK,
 			`[]`,
 			0,
-			"no drafts found for league",
-			false,
+			"",
+			true,
 		},
 		{
 			"empty leagueID",

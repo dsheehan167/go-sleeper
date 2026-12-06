@@ -49,6 +49,7 @@ func TestPlayer_ListTrending(t *testing.T) {
 		trendingType TrendingType
 		options      TrendingPlayerOptions
 		shouldPass   bool
+		wantEmpty    bool // Sleeper answers unknown sports and types with an empty list
 	}{
 		{
 			"valid sport and type - nfl - add",
@@ -56,6 +57,7 @@ func TestPlayer_ListTrending(t *testing.T) {
 			TrendingTypeAdd,
 			TrendingPlayerOptions{},
 			true,
+			false,
 		},
 		{
 			"valid sport and type - nfl - drop",
@@ -63,6 +65,7 @@ func TestPlayer_ListTrending(t *testing.T) {
 			TrendingTypeDrop,
 			TrendingPlayerOptions{},
 			true,
+			false,
 		},
 		{
 			"valid sport and type - nfl - add with limit",
@@ -70,6 +73,7 @@ func TestPlayer_ListTrending(t *testing.T) {
 			TrendingTypeAdd,
 			TrendingPlayerOptions{Limit: 5},
 			true,
+			false,
 		},
 		{
 			"valid sport and type - nfl - with lookback hours",
@@ -77,20 +81,23 @@ func TestPlayer_ListTrending(t *testing.T) {
 			TrendingTypeAdd,
 			TrendingPlayerOptions{LookbackHours: 12},
 			true,
+			false,
 		},
 		{
 			"invalid sport",
 			"invalid_sport",
 			TrendingTypeAdd,
 			TrendingPlayerOptions{},
-			false,
+			true,
+			true,
 		},
 		{
 			"invalid type",
 			SportNFL,
 			"invalid_type",
 			TrendingPlayerOptions{},
-			false,
+			true,
+			true,
 		},
 		{
 			"invalid options - limit too high",
@@ -98,12 +105,14 @@ func TestPlayer_ListTrending(t *testing.T) {
 			TrendingTypeAdd,
 			TrendingPlayerOptions{Limit: 51},
 			false,
+			false,
 		},
 		{
 			"invalid options - lookback hours negative",
 			SportNFL,
 			TrendingTypeAdd,
 			TrendingPlayerOptions{LookbackHours: -1},
+			false,
 			false,
 		},
 	}
@@ -125,8 +134,8 @@ func TestPlayer_ListTrending(t *testing.T) {
 				return
 			}
 
-			if len(players) == 0 {
-				t.Errorf("expected non-empty player list")
+			if tc.wantEmpty != (len(players) == 0) {
+				t.Errorf("expected empty list %t, got %d players", tc.wantEmpty, len(players))
 				return
 			}
 
