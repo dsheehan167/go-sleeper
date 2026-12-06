@@ -56,10 +56,10 @@ func (c *Client) getRequest(ctx context.Context, endpoint string) ([]byte, error
 	}
 }
 
-// getJSON sends a GET request to endpoint and decodes the JSON response into a
-// T. Request errors are returned as getRequest reports them. It is a function
-// rather than a method because Go methods cannot have type parameters.
-func getJSON[T any](ctx context.Context, c *Client, endpoint string) (T, error) {
+// getAndDecode sends a GET request to endpoint and decodes the JSON response
+// into a T. Request errors are returned as getRequest reports them. It is a
+// function rather than a method because Go methods cannot have type parameters.
+func getAndDecode[T any](ctx context.Context, c *Client, endpoint string) (T, error) {
 	var v T
 	by, err := c.getRequest(ctx, endpoint)
 	if err != nil {

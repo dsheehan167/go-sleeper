@@ -31,7 +31,7 @@ func (c *Client) GetUser(ctx context.Context, identity string) (*User, error) {
 
 	endpoint := c.buildEndpoint(endpointUser, identity)
 
-	user, err := getJSON[*User](ctx, c, endpoint)
+	user, err := getAndDecode[*User](ctx, c, endpoint)
 	if err != nil {
 		return nil, err
 	}
@@ -62,5 +62,5 @@ func (c *Client) GetUserLeagues(ctx context.Context, userID string, sport Sport,
 
 	endpoint := c.buildEndpoint(endpointUserLeagues, userID, sport, season)
 
-	return getJSON[[]*League](ctx, c, endpoint)
+	return getAndDecode[[]*League](ctx, c, endpoint)
 }
