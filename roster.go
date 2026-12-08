@@ -53,7 +53,7 @@ type RosterMetadata struct {
 	PlayerNicknames               map[string]string `json:"-"`
 }
 
-// UnmarshalJSON handles both regular fields and dynamic playerNickname fields
+// UnmarshalJSON handles both regular fields and dynamic playerNickname fields.
 func (rm *RosterMetadata) UnmarshalJSON(data []byte) error {
 	type Alias RosterMetadata
 	aux := &struct {

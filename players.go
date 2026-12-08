@@ -18,7 +18,7 @@ const (
 	TrendingTypeDrop TrendingType = "drop"
 )
 
-// Player represents a player in the Sleeper system
+// Player represents a player in the Sleeper system.
 type Player struct {
 	PlayerID              string          `json:"player_id"`
 	FirstName             string          `json:"first_name"`

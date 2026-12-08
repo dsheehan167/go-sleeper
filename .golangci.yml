@@ -13,6 +13,14 @@ linters:
     - noctx
     - contextcheck
     - nilerr
+    - nilnil
+    - forcetypeassert
+    - errchkjson
+    - musttag
+    - tagliatelle
+    - exhaustive
+    - wrapcheck
+    - forbidigo
     - gosec
     - revive
     - gocritic
@@ -21,8 +29,12 @@ linters:
     - unconvert
     - perfsprint
     - whitespace
+    - godot
+    - funlen
+    - gocognit
     - nolintlint
     - usetesting
+    - thelper
 
   settings:
     revive:
@@ -41,9 +53,43 @@ linters:
       context-background: true
       context-todo: true
 
+    tagliatelle:
+      case:
+        rules:
+          json: snake
+
+    forbidigo:
+      analyze-types: true
+      forbid:
+        - pattern: ^(http\.(Get|Head|Post|PostForm|NewRequest|NewRequestWithContext))$
+          msg: make HTTP calls only through Client.send in request.go, so the rate limiter applies
+        - pattern: ^http\.Client\.Do$
+          pkg: ^net/http$
+          msg: make HTTP calls only through Client.send in request.go, so the rate limiter applies
+        - pattern: ^(fmt\.Print.*|log\.(Print|Fatal|Panic).*)$
+          msg: library code must not print or exit; return the value or an error to the caller
+
+    funlen:
+      lines: 60
+      statements: 40
+
+    gocognit:
+      min-complexity: 15
+
   exclusions:
     presets:
       - std-error-handling
+    rules:
+      - path: request\.go
+        text: Client\.send
+        linters:
+          - forbidigo
+      - path: _test\.go
+        linters:
+          - forbidigo
+          - funlen
+          - gocognit
+          - wrapcheck
 
 formatters:
   enable:

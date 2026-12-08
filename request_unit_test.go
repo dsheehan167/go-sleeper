@@ -184,6 +184,7 @@ func TestUnitClient_GetRequestSetup(t *testing.T) {
 		{
 			"invalid endpoint url",
 			func(t *testing.T) (*Client, string) {
+				t.Helper()
 				return newUnitTestClient(t, Config{}, respond(t, "", 0, "")), "http://[::1"
 			},
 			"creating request",
@@ -192,6 +193,7 @@ func TestUnitClient_GetRequestSetup(t *testing.T) {
 		{
 			"server unreachable",
 			func(t *testing.T) (*Client, string) {
+				t.Helper()
 				srv := httptest.NewServer(respond(t, "", 0, ""))
 				client := newUnitTestClientForServer(t, Config{}, srv)
 				srv.Close()

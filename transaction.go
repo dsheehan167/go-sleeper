@@ -12,7 +12,7 @@ const (
 	TransactionTypeFreeAgent TransactionType = "free_agent"
 )
 
-// Transaction represents a transaction in a league
+// Transaction represents a transaction in a league.
 type Transaction struct {
 	Type          TransactionType      `json:"type,omitempty"`
 	TransactionID string               `json:"transaction_id,omitempty"`
@@ -31,17 +31,17 @@ type Transaction struct {
 	WaiverBudget  []*WaiverBudget      `json:"waiver_budget,omitempty"`
 }
 
-// TransactionSettings holds settings for waiver transactions
+// TransactionSettings holds settings for waiver transactions.
 type TransactionSettings struct {
 	WaiverBid int `json:"waiver_bid,omitempty"`
 }
 
-// TransactionMetadata can contain notes about why a transaction didn't go through
+// TransactionMetadata can contain notes about why a transaction didn't go through.
 type TransactionMetadata struct {
 	Notes string `json:"notes,omitempty"`
 }
 
-// TradedDraftPick represents a draft pick that was traded
+// TradedDraftPick represents a draft pick that was traded.
 type TradedDraftPick struct {
 	Season          string `json:"season,omitempty"`
 	Round           int    `json:"round,omitempty"`
@@ -50,7 +50,7 @@ type TradedDraftPick struct {
 	OwnerID         int    `json:"owner_id,omitempty"`          // the new owner of this pick after the trade
 }
 
-// WaiverBudget represents a waiver amount involved in a trade
+// WaiverBudget represents a waiver amount involved in a trade.
 type WaiverBudget struct {
 	Sender   int `json:"sender,omitempty"`
 	Receiver int `json:"receiver,omitempty"`

@@ -7,7 +7,7 @@ import (
 	"strconv"
 )
 
-// FlexibleString can unmarshal from either a string or int
+// FlexibleString can unmarshal from either a string or int.
 type FlexibleString string
 
 // UnmarshalJSON implements json.Unmarshaler, accepting a JSON string or integer.
@@ -27,12 +27,12 @@ func (f *FlexibleString) UnmarshalJSON(data []byte) error {
 	return errors.New("cannot unmarshal into FlexibleString")
 }
 
-// String returns the string value
+// String returns the string value.
 func (f FlexibleString) String() string {
 	return string(f)
 }
 
-// Int converts to int, returns error if conversion fails
+// Int converts to int, returns error if conversion fails.
 func (f FlexibleString) Int() (int, error) {
 	i, err := strconv.Atoi(string(f))
 	if err != nil {

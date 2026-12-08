@@ -9,7 +9,7 @@ import (
 	"net/http"
 )
 
-// APIError represents an error response from the Sleeper API
+// APIError represents an error response from the Sleeper API.
 type APIError struct {
 	StatusCode int
 	Message    string
@@ -25,7 +25,7 @@ func (c *Client) send(ctx context.Context, endpoint string) (*http.Response, err
 	}
 
 	if err := c.rateLimiter.Wait(ctx); err != nil {
-		return nil, err
+		return nil, fmt.Errorf("waiting for rate limiter: %w", err)
 	}
 
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, endpoint, http.NoBody)
