@@ -1,3 +1,6 @@
 # Test coverage output
 coverage.out
 *.coverprofile
+
+# macOS Finder metadata
+.DS_Store
