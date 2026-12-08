@@ -12,7 +12,7 @@ const (
 	avatarThumbnailURL = "https://sleepercdn.com/avatars/thumbs"
 )
 
-// GetAvatarImage downloads the full-size avatar image and returns the raw bytes
+// GetAvatarImage downloads the full-size avatar image and returns the raw bytes.
 func (c *Client) GetAvatarImage(ctx context.Context, avatarID string) ([]byte, error) {
 	avatarID = strings.TrimSpace(avatarID)
 	if avatarID == "" {
@@ -23,7 +23,7 @@ func (c *Client) GetAvatarImage(ctx context.Context, avatarID string) ([]byte, e
 	return c.getBody(ctx, endpoint)
 }
 
-// GetAvatarThumbnail downloads the thumbnail avatar image and returns the raw bytes
+// GetAvatarThumbnail downloads the thumbnail avatar image and returns the raw bytes.
 func (c *Client) GetAvatarThumbnail(ctx context.Context, avatarID string) ([]byte, error) {
 	avatarID = strings.TrimSpace(avatarID)
 	if avatarID == "" {
