@@ -6,6 +6,8 @@ import (
 )
 
 func TestUnitFlexibleString_Unmarshal(t *testing.T) {
+	t.Parallel()
+
 	tt := []struct {
 		testcase   string
 		data       string
@@ -70,6 +72,8 @@ func TestUnitFlexibleString_Unmarshal(t *testing.T) {
 
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
+			t.Parallel()
+
 			var f FlexibleString
 			err := f.UnmarshalJSON([]byte(tc.data))
 			if err != nil {
@@ -100,6 +104,8 @@ func TestUnitFlexibleString_Unmarshal(t *testing.T) {
 }
 
 func TestUnitFlexibleString_InStruct(t *testing.T) {
+	t.Parallel()
+
 	tt := []struct {
 		testcase   string
 		data       string
@@ -134,6 +140,8 @@ func TestUnitFlexibleString_InStruct(t *testing.T) {
 
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
+			t.Parallel()
+
 			var state SportState
 			err := json.Unmarshal([]byte(tc.data), &state)
 			if err != nil {
@@ -159,6 +167,8 @@ func TestUnitFlexibleString_InStruct(t *testing.T) {
 }
 
 func TestUnitFlexibleString_Int(t *testing.T) {
+	t.Parallel()
+
 	tt := []struct {
 		testcase   string
 		value      FlexibleString
@@ -199,6 +209,8 @@ func TestUnitFlexibleString_Int(t *testing.T) {
 
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
+			t.Parallel()
+
 			i, err := tc.value.Int()
 			if err != nil {
 				if tc.shouldPass {

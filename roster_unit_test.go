@@ -7,6 +7,8 @@ import (
 )
 
 func TestUnitRosterMetadata_Unmarshal(t *testing.T) {
+	t.Parallel()
+
 	tt := []struct {
 		testcase          string
 		data              string
@@ -99,6 +101,8 @@ func TestUnitRosterMetadata_Unmarshal(t *testing.T) {
 
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
+			t.Parallel()
+
 			var metadata RosterMetadata
 			err := metadata.UnmarshalJSON([]byte(tc.data))
 			if err != nil {
@@ -129,6 +133,8 @@ func TestUnitRosterMetadata_Unmarshal(t *testing.T) {
 }
 
 func TestUnitRoster_Unmarshal(t *testing.T) {
+	t.Parallel()
+
 	tt := []struct {
 		testcase          string
 		data              string
@@ -161,6 +167,8 @@ func TestUnitRoster_Unmarshal(t *testing.T) {
 
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
+			t.Parallel()
+
 			var roster Roster
 			err := json.Unmarshal([]byte(tc.data), &roster)
 			if err != nil {

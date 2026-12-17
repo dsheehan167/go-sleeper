@@ -7,6 +7,8 @@ import (
 )
 
 func TestUnitPlayer_List(t *testing.T) {
+	t.Parallel()
+
 	tt := []struct {
 		testcase      string
 		status        int
@@ -91,6 +93,8 @@ func TestUnitPlayer_List(t *testing.T) {
 
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
+			t.Parallel()
+
 			client := newUnitTestClient(t, Config{}, respond(t, "/v1/players/nfl", tc.status, tc.body))
 
 			players, err := client.ListNFLPlayers(t.Context())
@@ -120,6 +124,8 @@ func TestUnitPlayer_List(t *testing.T) {
 }
 
 func TestUnitPlayer_ListTrending(t *testing.T) {
+	t.Parallel()
+
 	tt := []struct {
 		testcase      string
 		sport         Sport
@@ -267,6 +273,8 @@ func TestUnitPlayer_ListTrending(t *testing.T) {
 
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
+			t.Parallel()
+
 			client := newUnitTestClient(t, Config{}, respondExact(t, "", tc.wantPath, tc.wantQuery, tc.status, tc.body))
 
 			players, err := client.ListTrendingPlayers(t.Context(), tc.sport, tc.trendingType, tc.options)

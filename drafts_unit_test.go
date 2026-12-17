@@ -7,6 +7,8 @@ import (
 )
 
 func TestUnitDraft_Get(t *testing.T) {
+	t.Parallel()
+
 	tt := []struct {
 		testcase       string
 		draftID        string
@@ -81,6 +83,8 @@ func TestUnitDraft_Get(t *testing.T) {
 
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
+			t.Parallel()
+
 			client := newUnitTestClient(t, Config{}, respond(t, tc.wantPath, tc.status, tc.body))
 
 			draft, err := client.GetDraft(t.Context(), tc.draftID)
@@ -115,6 +119,8 @@ func TestUnitDraft_Get(t *testing.T) {
 }
 
 func TestUnitDraft_UserDrafts(t *testing.T) {
+	t.Parallel()
+
 	tt := []struct {
 		testcase      string
 		userID        string
@@ -203,6 +209,8 @@ func TestUnitDraft_UserDrafts(t *testing.T) {
 
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
+			t.Parallel()
+
 			client := newUnitTestClient(t, Config{}, respond(t, tc.wantPath, tc.status, tc.body))
 
 			drafts, err := client.GetUserDrafts(t.Context(), tc.userID, tc.sport, tc.season)
@@ -232,6 +240,8 @@ func TestUnitDraft_UserDrafts(t *testing.T) {
 }
 
 func TestUnitDraft_LeagueDrafts(t *testing.T) {
+	t.Parallel()
+
 	tt := []struct {
 		testcase      string
 		leagueID      string
@@ -326,6 +336,8 @@ func TestUnitDraft_LeagueDrafts(t *testing.T) {
 
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
+			t.Parallel()
+
 			client := newUnitTestClient(t, Config{}, respond(t, tc.wantPath, tc.status, tc.body))
 
 			results, err := client.GetLeagueDrafts(t.Context(), tc.leagueID)
@@ -355,6 +367,8 @@ func TestUnitDraft_LeagueDrafts(t *testing.T) {
 }
 
 func TestUnitDraft_TradedPicks(t *testing.T) {
+	t.Parallel()
+
 	tt := []struct {
 		testcase      string
 		draftID       string
@@ -449,6 +463,8 @@ func TestUnitDraft_TradedPicks(t *testing.T) {
 
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
+			t.Parallel()
+
 			client := newUnitTestClient(t, Config{}, respond(t, tc.wantPath, tc.status, tc.body))
 
 			results, err := client.GetDraftTradedPicks(t.Context(), tc.draftID)
@@ -478,6 +494,8 @@ func TestUnitDraft_TradedPicks(t *testing.T) {
 }
 
 func TestUnitDraft_Picks(t *testing.T) {
+	t.Parallel()
+
 	tt := []struct {
 		testcase      string
 		draftID       string
@@ -572,6 +590,8 @@ func TestUnitDraft_Picks(t *testing.T) {
 
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
+			t.Parallel()
+
 			client := newUnitTestClient(t, Config{}, respond(t, tc.wantPath, tc.status, tc.body))
 
 			results, err := client.GetDraftPicks(t.Context(), tc.draftID)

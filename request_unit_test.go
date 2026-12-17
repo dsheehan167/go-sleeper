@@ -21,6 +21,8 @@ func blockUntilDone(w http.ResponseWriter, r *http.Request) {
 }
 
 func TestUnitClient_GetRequest(t *testing.T) {
+	t.Parallel()
+
 	tt := []struct {
 		testcase   string
 		handler    http.HandlerFunc
@@ -126,6 +128,8 @@ func TestUnitClient_GetRequest(t *testing.T) {
 
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
+			t.Parallel()
+
 			client := newUnitTestClient(t, Config{}, tc.handler)
 
 			by, err := client.getBody(t.Context(), client.baseURL+"/test")
@@ -167,6 +171,8 @@ func TestUnitClient_GetRequest(t *testing.T) {
 }
 
 func TestUnitClient_GetRequestSetup(t *testing.T) {
+	t.Parallel()
+
 	tt := []struct {
 		testcase   string
 		setup      func(t *testing.T) (*Client, string)
@@ -206,6 +212,8 @@ func TestUnitClient_GetRequestSetup(t *testing.T) {
 
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
+			t.Parallel()
+
 			client, endpoint := tc.setup(t)
 
 			by, err := client.getBody(t.Context(), endpoint)
@@ -347,6 +355,8 @@ func TestUnitClient_GetRequestCancellation(t *testing.T) {
 const timerSlack = 10 * time.Millisecond
 
 func TestUnitClient_RateLimit(t *testing.T) {
+	t.Parallel()
+
 	tt := []struct {
 		testcase    string
 		config      Config
@@ -391,6 +401,8 @@ func TestUnitClient_RateLimit(t *testing.T) {
 
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
+			t.Parallel()
+
 			var served atomic.Int32
 			client := newUnitTestClient(t, tc.config, http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
 				served.Add(1)

@@ -7,6 +7,8 @@ import (
 )
 
 func TestUnitSportState_Get(t *testing.T) {
+	t.Parallel()
+
 	tt := []struct {
 		testcase         string
 		sport            Sport
@@ -99,6 +101,8 @@ func TestUnitSportState_Get(t *testing.T) {
 
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
+			t.Parallel()
+
 			client := newUnitTestClient(t, Config{}, respond(t, tc.wantPath, tc.status, tc.body))
 
 			state, err := client.GetSportState(t.Context(), tc.sport)
