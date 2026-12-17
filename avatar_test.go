@@ -33,11 +33,9 @@ func TestGetAvatarImage(t *testing.T) {
 		},
 	}
 
-	ctx := t.Context()
-
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
-			data, err := testClient.GetAvatarImage(ctx, tc.avatarID)
+			data, err := testClient.GetAvatarImage(t.Context(), tc.avatarID)
 			if err != nil {
 				if tc.shouldPass {
 					t.Errorf("unexpected error: %v", err)
@@ -88,11 +86,9 @@ func TestGetAvatarThumbnail(t *testing.T) {
 		},
 	}
 
-	ctx := t.Context()
-
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
-			data, err := testClient.GetAvatarThumbnail(ctx, tc.avatarID)
+			data, err := testClient.GetAvatarThumbnail(t.Context(), tc.avatarID)
 			if err != nil {
 				if tc.shouldPass {
 					t.Errorf("unexpected error: %v", err)
