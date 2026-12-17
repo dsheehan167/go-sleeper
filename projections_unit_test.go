@@ -7,6 +7,8 @@ import (
 )
 
 func TestUnitProjections_List(t *testing.T) {
+	t.Parallel()
+
 	tt := []struct {
 		testcase      string
 		sport         Sport
@@ -109,6 +111,8 @@ func TestUnitProjections_List(t *testing.T) {
 
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
+			t.Parallel()
+
 			client := newUnitTestClient(t, Config{}, respondExact(t, "api.sleeper.com", tc.wantPath, tc.wantQuery, tc.status, tc.body))
 
 			projections, err := client.ListProjections(t.Context(), tc.sport, tc.season, tc.options)
@@ -143,6 +147,8 @@ func TestUnitProjections_List(t *testing.T) {
 }
 
 func TestUnitProjectionStats_ADP(t *testing.T) {
+	t.Parallel()
+
 	stats := ProjectionStats{
 		ADPStandard:        1,
 		ADPHalfPPR:         2,
@@ -181,6 +187,8 @@ func TestUnitProjectionStats_ADP(t *testing.T) {
 
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
+			t.Parallel()
+
 			if adp := stats.ADP(tc.adpType); adp != tc.expected {
 				t.Errorf("expected adp %v, got %v", tc.expected, adp)
 				return

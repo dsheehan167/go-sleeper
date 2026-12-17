@@ -7,6 +7,8 @@ import (
 )
 
 func TestUnitUser_Get(t *testing.T) {
+	t.Parallel()
+
 	tt := []struct {
 		testcase            string
 		identity            string
@@ -111,6 +113,8 @@ func TestUnitUser_Get(t *testing.T) {
 
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
+			t.Parallel()
+
 			client := newUnitTestClient(t, Config{}, respond(t, tc.wantPath, tc.status, tc.body))
 
 			user, err := client.GetUser(t.Context(), tc.identity)
@@ -140,6 +144,8 @@ func TestUnitUser_Get(t *testing.T) {
 }
 
 func TestUnitUser_GetLeagues(t *testing.T) {
+	t.Parallel()
+
 	tt := []struct {
 		testcase      string
 		userID        string
@@ -252,6 +258,8 @@ func TestUnitUser_GetLeagues(t *testing.T) {
 
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
+			t.Parallel()
+
 			client := newUnitTestClient(t, Config{}, respond(t, tc.wantPath, tc.status, tc.body))
 
 			leagues, err := client.GetUserLeagues(t.Context(), tc.userID, tc.sport, tc.season)

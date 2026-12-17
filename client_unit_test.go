@@ -10,6 +10,8 @@ import (
 )
 
 func TestUnitConfig_Validate(t *testing.T) {
+	t.Parallel()
+
 	tt := []struct {
 		testcase   string
 		config     Config
@@ -74,6 +76,8 @@ func TestUnitConfig_Validate(t *testing.T) {
 
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
+			t.Parallel()
+
 			err := tc.config.validate()
 			if err != nil {
 				if tc.shouldPass {
@@ -98,6 +102,8 @@ func TestUnitConfig_Validate(t *testing.T) {
 }
 
 func TestUnitConfig_SetDefaults(t *testing.T) {
+	t.Parallel()
+
 	tt := []struct {
 		testcase string
 		config   Config
@@ -142,6 +148,8 @@ func TestUnitConfig_SetDefaults(t *testing.T) {
 
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
+			t.Parallel()
+
 			config := tc.config
 			config.setDefaults()
 
@@ -154,6 +162,8 @@ func TestUnitConfig_SetDefaults(t *testing.T) {
 }
 
 func TestUnitClient_New(t *testing.T) {
+	t.Parallel()
+
 	tt := []struct {
 		testcase      string
 		config        Config
@@ -217,6 +227,8 @@ func TestUnitClient_New(t *testing.T) {
 
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
+			t.Parallel()
+
 			client, err := NewClient(t.Context(), tc.config)
 			if err != nil {
 				if tc.shouldPass {

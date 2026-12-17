@@ -6,6 +6,8 @@ import (
 )
 
 func TestUnitEndpoint_Build(t *testing.T) {
+	t.Parallel()
+
 	tt := []struct {
 		testcase string
 		template string
@@ -72,6 +74,8 @@ func TestUnitEndpoint_Build(t *testing.T) {
 
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
+			t.Parallel()
+
 			endpoint := client.buildEndpoint(tc.template, tc.args...)
 			if endpoint != tc.expected {
 				t.Errorf("expected endpoint %q, got %q", tc.expected, endpoint)
@@ -82,6 +86,8 @@ func TestUnitEndpoint_Build(t *testing.T) {
 }
 
 func TestUnitEndpoint_AddQueryParams(t *testing.T) {
+	t.Parallel()
+
 	tt := []struct {
 		testcase string
 		endpoint string
@@ -140,6 +146,8 @@ func TestUnitEndpoint_AddQueryParams(t *testing.T) {
 
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
+			t.Parallel()
+
 			endpoint := addQueryParams(tc.endpoint, tc.params)
 			if endpoint != tc.expected {
 				t.Errorf("expected endpoint %q, got %q", tc.expected, endpoint)
@@ -150,6 +158,8 @@ func TestUnitEndpoint_AddQueryParams(t *testing.T) {
 }
 
 func TestUnitEndpoint_EscapedRequestLine(t *testing.T) {
+	t.Parallel()
+
 	var gotURI string
 	client := newUnitTestClient(t, Config{}, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		gotURI = r.RequestURI
@@ -167,6 +177,8 @@ func TestUnitEndpoint_EscapedRequestLine(t *testing.T) {
 }
 
 func TestUnitEndpoint_EmptyPathArgsSendNoRequest(t *testing.T) {
+	t.Parallel()
+
 	tt := []struct {
 		testcase string
 		call     func(c *Client) error
@@ -226,6 +238,8 @@ func TestUnitEndpoint_EmptyPathArgsSendNoRequest(t *testing.T) {
 
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
+			t.Parallel()
+
 			client := newUnitTestClient(t, Config{}, http.HandlerFunc(func(_ http.ResponseWriter, r *http.Request) {
 				t.Errorf("unexpected request to %s", r.URL)
 			}))

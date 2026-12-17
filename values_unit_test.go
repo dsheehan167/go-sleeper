@@ -7,6 +7,8 @@ import (
 )
 
 func TestUnitPlayerValues_Get(t *testing.T) {
+	t.Parallel()
+
 	tt := []struct {
 		testcase      string
 		sport         Sport
@@ -123,6 +125,8 @@ func TestUnitPlayerValues_Get(t *testing.T) {
 
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
+			t.Parallel()
+
 			client := newUnitTestClient(t, Config{}, respondExact(t, "api.sleeper.com", tc.wantPath, tc.wantQuery, tc.status, tc.body))
 
 			values, err := client.GetPlayerValues(t.Context(), tc.sport, tc.season, tc.format, tc.options)

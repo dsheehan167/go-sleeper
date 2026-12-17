@@ -9,6 +9,8 @@ import (
 const unitAvatarBytes = "\x89PNG\r\n\x1a\nfake-image-data"
 
 func TestUnitAvatar_GetImage(t *testing.T) {
+	t.Parallel()
+
 	tt := []struct {
 		testcase   string
 		avatarID   string
@@ -67,6 +69,8 @@ func TestUnitAvatar_GetImage(t *testing.T) {
 
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
+			t.Parallel()
+
 			client := newUnitTestClient(t, Config{}, respondExact(t, "sleepercdn.com", tc.wantPath, "", tc.status, tc.body))
 
 			image, err := client.GetAvatarImage(t.Context(), tc.avatarID)
@@ -96,6 +100,8 @@ func TestUnitAvatar_GetImage(t *testing.T) {
 }
 
 func TestUnitAvatar_GetThumbnail(t *testing.T) {
+	t.Parallel()
+
 	tt := []struct {
 		testcase   string
 		avatarID   string
@@ -145,6 +151,8 @@ func TestUnitAvatar_GetThumbnail(t *testing.T) {
 
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
+			t.Parallel()
+
 			client := newUnitTestClient(t, Config{}, respondExact(t, "sleepercdn.com", tc.wantPath, "", tc.status, tc.body))
 
 			thumbnail, err := client.GetAvatarThumbnail(t.Context(), tc.avatarID)

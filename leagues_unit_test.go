@@ -7,6 +7,8 @@ import (
 )
 
 func TestUnitLeague_Get(t *testing.T) {
+	t.Parallel()
+
 	tt := []struct {
 		testcase     string
 		leagueID     string
@@ -91,6 +93,8 @@ func TestUnitLeague_Get(t *testing.T) {
 
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
+			t.Parallel()
+
 			client := newUnitTestClient(t, Config{}, respond(t, tc.wantPath, tc.status, tc.body))
 
 			league, err := client.GetLeague(t.Context(), tc.leagueID)
@@ -125,6 +129,8 @@ func TestUnitLeague_Get(t *testing.T) {
 }
 
 func TestUnitLeague_GetMatchups(t *testing.T) {
+	t.Parallel()
+
 	tt := []struct {
 		testcase      string
 		leagueID      string
@@ -206,6 +212,8 @@ func TestUnitLeague_GetMatchups(t *testing.T) {
 
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
+			t.Parallel()
+
 			client := newUnitTestClient(t, Config{}, respond(t, tc.wantPath, tc.status, tc.body))
 
 			matchups, err := client.GetLeagueMatchups(t.Context(), tc.leagueID, tc.week)
@@ -235,6 +243,8 @@ func TestUnitLeague_GetMatchups(t *testing.T) {
 }
 
 func TestUnitLeague_GetTransactions(t *testing.T) {
+	t.Parallel()
+
 	tt := []struct {
 		testcase      string
 		leagueID      string
@@ -316,6 +326,8 @@ func TestUnitLeague_GetTransactions(t *testing.T) {
 
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
+			t.Parallel()
+
 			client := newUnitTestClient(t, Config{}, respond(t, tc.wantPath, tc.status, tc.body))
 
 			transactions, err := client.GetTransactions(t.Context(), tc.leagueID, tc.week)
@@ -345,6 +357,8 @@ func TestUnitLeague_GetTransactions(t *testing.T) {
 }
 
 func TestUnitLeague_GetRosters(t *testing.T) {
+	t.Parallel()
+
 	tt := []struct {
 		testcase      string
 		leagueID      string
@@ -439,6 +453,8 @@ func TestUnitLeague_GetRosters(t *testing.T) {
 
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
+			t.Parallel()
+
 			client := newUnitTestClient(t, Config{}, respond(t, tc.wantPath, tc.status, tc.body))
 
 			results, err := client.GetLeagueRosters(t.Context(), tc.leagueID)
@@ -468,6 +484,8 @@ func TestUnitLeague_GetRosters(t *testing.T) {
 }
 
 func TestUnitLeague_GetUsers(t *testing.T) {
+	t.Parallel()
+
 	tt := []struct {
 		testcase      string
 		leagueID      string
@@ -562,6 +580,8 @@ func TestUnitLeague_GetUsers(t *testing.T) {
 
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
+			t.Parallel()
+
 			client := newUnitTestClient(t, Config{}, respond(t, tc.wantPath, tc.status, tc.body))
 
 			results, err := client.GetLeagueUsers(t.Context(), tc.leagueID)
@@ -591,6 +611,8 @@ func TestUnitLeague_GetUsers(t *testing.T) {
 }
 
 func TestUnitLeague_GetTradedPicks(t *testing.T) {
+	t.Parallel()
+
 	tt := []struct {
 		testcase      string
 		leagueID      string
@@ -685,6 +707,8 @@ func TestUnitLeague_GetTradedPicks(t *testing.T) {
 
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
+			t.Parallel()
+
 			client := newUnitTestClient(t, Config{}, respond(t, tc.wantPath, tc.status, tc.body))
 
 			results, err := client.GetLeagueTradedPicks(t.Context(), tc.leagueID)
@@ -714,6 +738,8 @@ func TestUnitLeague_GetTradedPicks(t *testing.T) {
 }
 
 func TestUnitLeague_GetWinnersBracket(t *testing.T) {
+	t.Parallel()
+
 	tt := []struct {
 		testcase      string
 		leagueID      string
@@ -808,6 +834,8 @@ func TestUnitLeague_GetWinnersBracket(t *testing.T) {
 
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
+			t.Parallel()
+
 			client := newUnitTestClient(t, Config{}, respond(t, tc.wantPath, tc.status, tc.body))
 
 			results, err := client.GetLeagueWinnersBracket(t.Context(), tc.leagueID)
@@ -837,6 +865,8 @@ func TestUnitLeague_GetWinnersBracket(t *testing.T) {
 }
 
 func TestUnitLeague_GetLosersBracket(t *testing.T) {
+	t.Parallel()
+
 	tt := []struct {
 		testcase      string
 		leagueID      string
@@ -931,6 +961,8 @@ func TestUnitLeague_GetLosersBracket(t *testing.T) {
 
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
+			t.Parallel()
+
 			client := newUnitTestClient(t, Config{}, respond(t, tc.wantPath, tc.status, tc.body))
 
 			results, err := client.GetLeagueLosersBracket(t.Context(), tc.leagueID)
