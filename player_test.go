@@ -5,6 +5,8 @@ import (
 )
 
 func TestPlayer_ListTrending(t *testing.T) {
+	t.Parallel()
+
 	tt := []struct {
 		testcase     string
 		sport        Sport
@@ -81,6 +83,8 @@ func TestPlayer_ListTrending(t *testing.T) {
 
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
+			t.Parallel()
+
 			players, err := testClient.ListTrendingPlayers(t.Context(), tc.sport, tc.trendingType, tc.options)
 			if err != nil {
 				if tc.shouldPass {

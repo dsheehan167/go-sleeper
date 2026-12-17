@@ -5,6 +5,8 @@ import (
 )
 
 func TestProjections_List(t *testing.T) {
+	t.Parallel()
+
 	tt := []struct {
 		testcase   string
 		sport      Sport
@@ -54,6 +56,8 @@ func TestProjections_List(t *testing.T) {
 
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
+			t.Parallel()
+
 			projections, err := testClient.ListProjections(t.Context(), tc.sport, tc.season, tc.options)
 			if err != nil {
 				if tc.shouldPass {

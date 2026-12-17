@@ -5,6 +5,8 @@ import (
 )
 
 func TestDraft_Get(t *testing.T) {
+	t.Parallel()
+
 	tt := []struct {
 		testcase       string
 		draftID        string
@@ -33,6 +35,8 @@ func TestDraft_Get(t *testing.T) {
 
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
+			t.Parallel()
+
 			draft, err := testClient.GetDraft(t.Context(), tc.draftID)
 			if err != nil {
 				if tc.shouldPass {
@@ -64,6 +68,8 @@ func TestDraft_Get(t *testing.T) {
 }
 
 func TestDraft_UserDrafts(t *testing.T) {
+	t.Parallel()
+
 	tt := []struct {
 		testcase   string
 		userID     string
@@ -96,6 +102,8 @@ func TestDraft_UserDrafts(t *testing.T) {
 
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
+			t.Parallel()
+
 			drafts, err := testClient.GetUserDrafts(t.Context(), tc.userID, tc.sport, tc.season)
 			if err != nil {
 				if tc.shouldPass {
@@ -122,6 +130,8 @@ func TestDraft_UserDrafts(t *testing.T) {
 }
 
 func TestDraft_LeagueDrafts(t *testing.T) {
+	t.Parallel()
+
 	tt := []struct {
 		testcase   string
 		leagueID   string
@@ -146,6 +156,8 @@ func TestDraft_LeagueDrafts(t *testing.T) {
 
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
+			t.Parallel()
+
 			drafts, err := testClient.GetLeagueDrafts(t.Context(), tc.leagueID)
 			if err != nil {
 				if tc.shouldPass {
@@ -172,6 +184,8 @@ func TestDraft_LeagueDrafts(t *testing.T) {
 }
 
 func TestDraft_Picks(t *testing.T) {
+	t.Parallel()
+
 	tt := []struct {
 		testcase       string
 		draftID        string
@@ -200,6 +214,8 @@ func TestDraft_Picks(t *testing.T) {
 
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
+			t.Parallel()
+
 			picks, err := testClient.GetDraftPicks(t.Context(), tc.draftID)
 			if err != nil {
 				if tc.shouldPass {
@@ -226,6 +242,8 @@ func TestDraft_Picks(t *testing.T) {
 }
 
 func TestDraft_TradedPicks(t *testing.T) {
+	t.Parallel()
+
 	tt := []struct {
 		testcase       string
 		draftID        string
@@ -254,6 +272,8 @@ func TestDraft_TradedPicks(t *testing.T) {
 
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
+			t.Parallel()
+
 			picks, err := testClient.GetDraftTradedPicks(t.Context(), tc.draftID)
 			if err != nil {
 				if tc.shouldPass {

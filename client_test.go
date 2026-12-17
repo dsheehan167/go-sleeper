@@ -5,6 +5,8 @@ import (
 )
 
 func TestClientNew(t *testing.T) {
+	t.Parallel()
+
 	tt := []struct {
 		testcase   string
 		config     Config
@@ -37,6 +39,8 @@ func TestClientNew(t *testing.T) {
 
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
+			t.Parallel()
+
 			client, err := NewClient(t.Context(), tc.config)
 			if err != nil {
 				if tc.shouldPass {
