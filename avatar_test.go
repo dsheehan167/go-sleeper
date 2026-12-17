@@ -8,6 +8,8 @@ import (
 )
 
 func TestGetAvatarImage(t *testing.T) {
+	t.Parallel()
+
 	expectedData, err := os.ReadFile(filepath.Join("test", "avatar.png"))
 	if err != nil {
 		t.Fatalf("Failed to load test avatar image: %v", err)
@@ -35,6 +37,8 @@ func TestGetAvatarImage(t *testing.T) {
 
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
+			t.Parallel()
+
 			data, err := testClient.GetAvatarImage(t.Context(), tc.avatarID)
 			if err != nil {
 				if tc.shouldPass {
@@ -61,6 +65,8 @@ func TestGetAvatarImage(t *testing.T) {
 }
 
 func TestGetAvatarThumbnail(t *testing.T) {
+	t.Parallel()
+
 	expectedData, err := os.ReadFile(filepath.Join("test", "avatarThumbnail.png"))
 	if err != nil {
 		t.Fatalf("Failed to load test avatar thumbnail: %v", err)
@@ -88,6 +94,8 @@ func TestGetAvatarThumbnail(t *testing.T) {
 
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
+			t.Parallel()
+
 			data, err := testClient.GetAvatarThumbnail(t.Context(), tc.avatarID)
 			if err != nil {
 				if tc.shouldPass {

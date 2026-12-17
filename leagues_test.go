@@ -5,6 +5,8 @@ import (
 )
 
 func TestLeague_Get(t *testing.T) {
+	t.Parallel()
+
 	tt := []struct {
 		testcase     string
 		leagueID     string
@@ -33,6 +35,8 @@ func TestLeague_Get(t *testing.T) {
 
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
+			t.Parallel()
+
 			league, err := testClient.GetLeague(t.Context(), tc.leagueID)
 			if err != nil {
 				if tc.shouldPass {
@@ -59,6 +63,8 @@ func TestLeague_Get(t *testing.T) {
 }
 
 func TestLeague_GetRosters(t *testing.T) {
+	t.Parallel()
+
 	tt := []struct {
 		testcase         string
 		leagueID         string
@@ -87,6 +93,8 @@ func TestLeague_GetRosters(t *testing.T) {
 
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
+			t.Parallel()
+
 			rosters, err := testClient.GetLeagueRosters(t.Context(), tc.leagueID)
 			if err != nil {
 				if tc.shouldPass {
@@ -113,6 +121,8 @@ func TestLeague_GetRosters(t *testing.T) {
 }
 
 func TestLeague_GetUsers(t *testing.T) {
+	t.Parallel()
+
 	tt := []struct {
 		testcase       string
 		leagueID       string
@@ -141,6 +151,8 @@ func TestLeague_GetUsers(t *testing.T) {
 
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
+			t.Parallel()
+
 			users, err := testClient.GetLeagueUsers(t.Context(), tc.leagueID)
 			if err != nil {
 				if tc.shouldPass {
@@ -167,6 +179,8 @@ func TestLeague_GetUsers(t *testing.T) {
 }
 
 func TestLeague_GetMatchups(t *testing.T) {
+	t.Parallel()
+
 	tt := []struct {
 		testcase          string
 		leagueID          string
@@ -206,6 +220,8 @@ func TestLeague_GetMatchups(t *testing.T) {
 
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
+			t.Parallel()
+
 			matchups, err := testClient.GetLeagueMatchups(t.Context(), tc.leagueID, tc.week)
 			if err != nil {
 				if tc.shouldPass {
@@ -232,6 +248,8 @@ func TestLeague_GetMatchups(t *testing.T) {
 }
 
 func TestLeague_GetTransactions(t *testing.T) {
+	t.Parallel()
+
 	tt := []struct {
 		testcase              string
 		leagueID              string
@@ -271,6 +289,8 @@ func TestLeague_GetTransactions(t *testing.T) {
 
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
+			t.Parallel()
+
 			transactions, err := testClient.GetTransactions(t.Context(), tc.leagueID, tc.week)
 			if err != nil {
 				if tc.shouldPass {
@@ -297,6 +317,8 @@ func TestLeague_GetTransactions(t *testing.T) {
 }
 
 func TestLeague_GetTradedPicks(t *testing.T) {
+	t.Parallel()
+
 	tt := []struct {
 		testcase       string
 		leagueID       string
@@ -325,6 +347,8 @@ func TestLeague_GetTradedPicks(t *testing.T) {
 
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
+			t.Parallel()
+
 			picks, err := testClient.GetLeagueTradedPicks(t.Context(), tc.leagueID)
 			if err != nil {
 				if tc.shouldPass {
@@ -351,6 +375,8 @@ func TestLeague_GetTradedPicks(t *testing.T) {
 }
 
 func TestLeague_GetWinnersBracket(t *testing.T) {
+	t.Parallel()
+
 	tt := []struct {
 		testcase          string
 		leagueID          string
@@ -379,6 +405,8 @@ func TestLeague_GetWinnersBracket(t *testing.T) {
 
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
+			t.Parallel()
+
 			matchups, err := testClient.GetLeagueWinnersBracket(t.Context(), tc.leagueID)
 			if err != nil {
 				if tc.shouldPass {
@@ -405,6 +433,8 @@ func TestLeague_GetWinnersBracket(t *testing.T) {
 }
 
 func TestLeague_GetLosersBracket(t *testing.T) {
+	t.Parallel()
+
 	tt := []struct {
 		testcase          string
 		leagueID          string
@@ -433,6 +463,8 @@ func TestLeague_GetLosersBracket(t *testing.T) {
 
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
+			t.Parallel()
+
 			matchups, err := testClient.GetLeagueLosersBracket(t.Context(), tc.leagueID)
 			if err != nil {
 				if tc.shouldPass {

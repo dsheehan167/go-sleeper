@@ -5,6 +5,8 @@ import (
 )
 
 func TestPlayerValues_Get(t *testing.T) {
+	t.Parallel()
+
 	tt := []struct {
 		testcase   string
 		sport      Sport
@@ -73,6 +75,8 @@ func TestPlayerValues_Get(t *testing.T) {
 
 	for _, tc := range tt {
 		t.Run(tc.testcase, func(t *testing.T) {
+			t.Parallel()
+
 			values, err := testClient.GetPlayerValues(t.Context(), tc.sport, tc.season, tc.format, tc.options)
 			if err != nil {
 				if tc.shouldPass {
